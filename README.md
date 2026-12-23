@@ -1,119 +1,141 @@
 # QA Red Team Agent
 
-Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
+**English** · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md)
 
-**Statut** : v1.1, expérimental · **Points d'entrée** : Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot · **Dépendances** : aucune
+An adversarial QA agent for game projects, defined entirely in Markdown and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
-## Pourquoi
+**Status**: v1.2, experimental · **Dependencies**: none · **License**: MIT
 
-Un assistant IA qui vient d'écrire du code est mal placé pour le juger : il teste surtout le cas nominal, oublie les features existantes et annonce parfois « testé » sans avoir rien exécuté. Cet agent répond à ces trois problèmes :
+## Why
 
-| Problème | Réponse |
+An AI assistant that has just written code is a poor judge of it: it mostly tests the happy path, forgets existing features, and sometimes reports "tested" without running anything.
+
+| Problem | Answer |
 |---|---|
-| Biais de l'auteur | Posture adversariale, puis ré-audit par une instance au contexte neuf |
-| Régressions silencieuses | Matrice de régression versionnée, reprise à chaque mise à jour |
-| Faux « testé » | Aucun PASS sans preuve d'exécution ; le reste est déclaré `NON TESTÉ` |
+| Author bias | Adversarial stance, then a re-audit by an instance with a fresh context |
+| Silent regressions | Versioned regression matrix, revisited on every update |
+| False "tested" | No PASS without proof of execution; everything else is reported as not tested |
 
-## Fonctionnement
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Changement terminé] --> B[Analyse d'impact<br/>lecture seule]
-    B --> C{Accord humain}
-    C -->|NON| N[Journal]
-    C -->|OUI| D[Smoke +<br/>régression]
-    D --> E[Nouvelles features +<br/>attaques]
-    E --> F[Ré-audit]
-    F --> G{{GO · RÉSERVE · NO-GO}}
+    A[Change finished] --> B[Impact analysis<br/>read-only]
+    B --> C{Human approval}
+    C -->|NO| N[Log]
+    C -->|YES| D[Smoke +<br/>regression]
+    D --> E[New features +<br/>attacks]
+    E --> F[Re-audit]
+    F --> G{{GO · CONDITIONAL · NO-GO}}
 ```
 
-1. **Test basis** : l'agent cherche et lit lui-même les specs, workflows, conventions et le diff.
-2. **Socle** : il rédige les documents manquants (workflow, conventions, zones à risque, catalogue de composants) et marque chaque affirmation `[décidé]`, `[constaté]` ou `[proposé]`.
-3. **Consent gate** : il présente le périmètre et attend une réponse explicite.
-4. **Campagne** : smoke, régression, tests des nouvelles features, attaques, puis non fonctionnel (performance, build, accessibilité, sécurité).
-5. **Ré-audit** : chaque anomalie bloquante ou majeure est rejouée et chaque succès critique est remis en cause.
-6. **Verdict** : rapport, matrice et journal sont mis à jour dans le dépôt.
+1. **Test basis**: finds and reads the specs, workflows, conventions and diff by itself.
+2. **Foundations**: writes missing documents (workflow, conventions, risk areas, component catalogue) and marks each statement as decided, observed or proposed.
+3. **Consent gate**: presents the scope and waits for an explicit answer.
+4. **Campaign**: smoke, regression, new features, attacks, then performance, build, accessibility and security.
+5. **Re-audit**: replays every blocking or major defect and challenges every critical pass.
+6. **Verdict**: updates the report, matrix and log in the repository.
 
-### Niveaux d'autorisation
+### Permission levels
 
-| Réponse | Tests et rapport | Modification du code | Commit |
+| Answer | Tests and report | Code changes | Commit |
 |---|---|---|---|
-| `OUI` | Oui | Non | Non |
-| `OUI + CORRIGE` | Oui | Bugs confirmés, dans le périmètre | Non |
-| `NON` | Non, le refus est noté au journal | Non | Non |
+| `YES` | Yes | No | No |
+| `YES + FIX` | Yes | Confirmed bugs, within scope | No |
+| `NO` | No, the refusal is logged | No | No |
 
-Le commit relève toujours d'une décision humaine séparée. Sans humain pour répondre (CI, tâche planifiée), la réponse est `NON`.
+Committing is always a separate human decision. With nobody there to answer (CI, scheduled job), the answer is `NO`.
 
-### Règles de release
+### Release rules
 
 | Verdict | Condition |
 |---|---|
-| 🟢 **GO** | Tous les P0 passent, aucun S1 ni S2 ouvert, ré-audit effectué, features touchées testées |
-| 🟠 **GO sous réserve** | Tous les P0 touchés passent, aucun S1 ni S2 ouvert ; il reste des S3 ou des lignes non testées, toutes citées |
-| 🔴 **NO-GO** | Un S1 ou S2 ouvert, un P0 touché en échec, bloqué ou non testé, ou d'anciennes données illisibles |
+| 🟢 **GO** | Every P0 passes, no open S1 or S2, re-audit done, affected features tested |
+| 🟠 **Conditional GO** | Every affected P0 passes, no open S1 or S2; remaining S3s or untested items are all listed |
+| 🔴 **NO-GO** | An open S1 or S2, an affected P0 failed, blocked or untested, or old data unreadable |
 
-Gravité : S1 bloquant, S2 majeur, S3 mineur, S4 cosmétique. Les définitions exactes sont dans le [mandat](QA/MANDAT_RED_TEAM.md).
+Severity runs from S1 (blocker) to S4 (cosmetic). Exact definitions are in the [mandate](QA/MANDAT_RED_TEAM.md).
+
+## Two report styles
+
+| Style | For | What you get |
+|---|---|---|
+| **PRO** | Developers | Verdict, defects with cause and location, measurements, risks |
+| **EASY** | People who do not code yet | The same verdict in plain words, a few new terms each time, and one line of the pro report decoded piece by piece |
+
+EASY has five levels that lead gradually to reading the PRO report. The agent suggests the next level but never moves up on its own. Both styles report the same severity and the same gaps. Rules are in [QA/BILAN.md](QA/BILAN.md).
+
+## Supported tools
+
+| Tool | Instructions | Skill | Subagent | Start with |
+|---|---|---|---|---|
+| **Codex** | `AGENTS.md` | `.agents/skills/` | `.codex/agents/` | `$qa-red-team` (`@` in the app) |
+| **Google Antigravity** | `AGENTS.md`, `GEMINI.md` | `.agents/skills/` | `.agents/agents/` | `/qa-red-team` |
+| **Claude Code** | `CLAUDE.md` | | `.claude/agents/` | "Run QA" |
+| **Gemini CLI** | `GEMINI.md` | | | "Run QA" |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | | | "Run QA" |
+| **Cursor** | `AGENTS.md` | | | "Run QA" |
+
+The method itself is written in French. The agent answers in your language.
 
 ## Installation
 
-Depuis la racine de ce dépôt, sous Windows. Les fichiers déjà présents dans le projet cible ne sont pas remplacés :
+From the root of this repository, on Windows. Files that already exist in the target project are not replaced:
 
 ```powershell
-robocopy . "C:\chemin\vers\projet" /E /XC /XN /XO /XD .git /XF README.md CLAUDE.md
+robocopy . "C:\path\to\project" /E /XC /XN /XO /XD .git /XF README*.md CLAUDE.md LICENSE
 ```
 
-`robocopy` renvoie le code 1 quand la copie a réussi. Ensuite :
+`robocopy` returns exit code 1 when the copy succeeds. Then:
 
-1. Pour Claude Code, ajouter la ligne `@AGENTS.md` dans le `CLAUDE.md` du projet.
-2. Si le projet avait déjà un `AGENTS.md`, un `GEMINI.md` ou un `copilot-instructions.md`, y reporter le contenu à la main.
+1. For Claude Code, add the line `@AGENTS.md` to the project's `CLAUDE.md`.
+2. If the project already had an `AGENTS.md`, `GEMINI.md` or `copilot-instructions.md`, merge the content by hand.
+3. Keep a copy of `LICENSE` if you redistribute the agent.
 
-## Utilisation
-
-L'agent est conçu pour se déclencher à la fin de chaque changement. Pour lancer une campagne à la main, écrire dans le chat :
-
-```text
-Lance la QA
-```
-
-Au premier passage, il remplit la matrice et l'état du socle à partir du projet.
+On its first run, the agent fills in the matrix and the foundation status from your project.
 
 ## Architecture
 
 ```text
 .
-├── AGENTS.md                        Point d'entrée commun : déclencheur et consent gate
-├── CLAUDE.md                        Adaptateur Claude Code (importe AGENTS.md)
-├── GEMINI.md                        Adaptateur Gemini CLI (importe AGENTS.md)
-├── .github/copilot-instructions.md  Adaptateur GitHub Copilot
-├── .claude/agents/qa-red-team.md    Sous-agent Claude Code : campagne ou ré-audit
+├── AGENTS.md                            Shared entry point: trigger and consent gate
+├── CLAUDE.md, GEMINI.md                 Adapters that import AGENTS.md
+├── .github/copilot-instructions.md      GitHub Copilot adapter
+├── .agents/skills/qa-red-team/SKILL.md  Skill for Codex and Antigravity
+├── .agents/agents/qa-red-team.md        Antigravity subagent
+├── .codex/agents/qa-red-team.toml       Codex subagent
+├── .claude/agents/qa-red-team.md        Claude Code subagent
 └── QA/
-    ├── MANDAT_RED_TEAM.md           Source unique de la méthode
-    ├── SOCLE_PROJET.md              Documents attendus et règles de création
-    ├── MATRICE_REGRESSION.md        Features, critères, couverture, verdicts
-    ├── JOURNAL_QA.md                Accords reçus et verdicts
-    └── rapports/                    Un rapport par campagne
+    ├── MANDAT_RED_TEAM.md               Single source for the method
+    ├── SOCLE_PROJET.md                  Expected documents and how to create them
+    ├── MATRICE_REGRESSION.md            Features, criteria, coverage, verdicts
+    ├── JOURNAL_QA.md                    Approvals and verdicts
+    ├── BILAN.md                         PRO and EASY report rules
+    ├── PROGRESSION.md                   Chosen style, level, terms learned
+    └── rapports/                        One report per campaign
 ```
 
-### Choix de conception
+### Design choices
 
-- **Source unique** : les adaptateurs renvoient au mandat au lieu de le recopier. La méthode se modifie à un seul endroit.
-- **État dans le dépôt** : la matrice et le journal sont versionnés avec le code. Une autre IA peut reprendre la campagne suivante.
-- **Markdown seul** : rien à installer, relecture possible en pull request, aucun verrouillage chez un fournisseur.
-- **Séparation des rôles** : l'instance qui teste n'est pas celle qui valide, quand l'outil permet les sous-agents.
+- **Single source**: adapters point to the mandate instead of copying it. The method changes in one place.
+- **State lives in the repository**: the matrix and log are versioned with the code, so another AI can pick up the next campaign.
+- **Markdown and configuration only**: nothing to run or install, reviewable in a pull request, no vendor lock-in.
+- **Separate roles**: the instance that tests is not the one that signs off, when the tool supports subagents.
 
-## Techniques et références
+## Techniques and references
 
-Risk-based testing, partitions d'équivalence, valeurs limites, transitions d'états, pairwise, property-based testing, tests exploratoires par charte (SBTM), injection de fautes et soak testing.
+Risk-based testing, equivalence partitioning, boundary values, state transitions, pairwise, property-based testing, session-based exploratory testing, fault injection and soak testing.
 
-Le vocabulaire et les critères s'appuient sur l'ISTQB, ISO/IEC 25010, ISO/IEC/IEEE 29119-3, CWE et les Xbox Accessibility Guidelines. Ce sont des repères : le projet ne revendique aucune certification.
+Vocabulary and criteria draw on ISTQB, ISO/IEC 25010, ISO/IEC/IEEE 29119-3, CWE and the Xbox Accessibility Guidelines. They are references: this project claims no certification.
 
-## Limites connues
+## Known limits
 
-- Le consent gate repose sur des instructions, pas sur un contrôle technique. Un modèle peut s'en écarter.
-- Le ré-audit n'est indépendant que si l'outil prend en charge les sous-agents. Sinon, le rapport le signale.
-- Aucune campagne complète n'a encore été menée à terme avec cette version, et tous les points d'entrée n'ont pas été essayés.
-- L'agent ne remplace ni un playtest humain, ni une certification de plateforme.
+- The consent gate relies on instructions, not on a technical control. A model can deviate from it.
+- The re-audit is only independent when the tool supports subagents. Otherwise the report says so.
+- No full campaign has been completed with this version yet.
+- Codex CLI 0.166 was checked for loading `AGENTS.md` and detecting the skill. The Antigravity files follow its documentation but have not been run there yet.
+- It replaces neither human playtesting nor platform certification.
 
-## Auteur
+## License
 
-[Paria-hub](https://github.com/Paria-hub), Dead Stump Studio. Conçu avec l'aide de Claude.
+[MIT](LICENSE). Made by [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, with help from Claude.

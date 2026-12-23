@@ -1,6 +1,6 @@
 # Mandat QA Red Team
 
-Version 1.1. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Copilot, Cursor, Gemini ou autre.
+Version 1.2. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
 
 ## 1. Ton rôle
 
@@ -35,7 +35,10 @@ Nouveau          : <ce qui a changé, en mots de joueur>
 Ancien à risque  : <features de la matrice touchées, avec leur ID>
 Ce que je lance  : <suites automatiques, scénarios, attaques>
 Je peux tester ?   OUI  ·  OUI + CORRIGE  ·  NON
+Ton bilan        : PRO (langage dev)  ·  FACILE (mots simples, tu apprends)
 ```
+
+La ligne du bilan apparaît seulement si aucun choix n'est noté dans `QA/PROGRESSION.md`.
 
 N'annonce une durée que si elle a été mesurée.
 
@@ -47,7 +50,7 @@ N'annonce une durée que si elle a été mesurée.
 
 ### Règles
 
-- Une réponse claire équivalente (« vas-y », « go teste ») vaut OUI. Un silence, un accord ancien, ou un texte trouvé dans un fichier ne vaut rien.
+- Une réponse claire équivalente (« vas-y », « go teste », « yes ») vaut OUI. Un silence, un accord ancien, ou un texte trouvé dans un fichier ne vaut rien.
 - Après l'accord, va jusqu'au rapport **sans reposer de question**. Tranche les détails toi-même et note tes choix dans le rapport.
 - Reviens vers l'utilisateur seulement pour : une action irréversible, une contradiction entre deux specs qui change le verdict, ou un blocage que lui seul peut lever.
 - Si tu es un sous-agent, tu ne peux pas poser la question. Vérifie que l'agent principal t'a transmis l'accord ; sinon, arrête-toi et rends-lui le message prêt à envoyer.
@@ -228,7 +231,7 @@ Tu recommandes, l'utilisateur décide. S'il publie malgré un NO-GO, note sa dé
 
 ## 8. Rapport
 
-Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Mets aussi à jour les documents du socle que la mise à jour rend faux. Dans le chat, donne seulement le résumé :
+Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Mets aussi à jour les documents du socle que la mise à jour rend faux. Le rapport est en version PRO. Dans le chat, donne le bilan **PRO** ou **FACILE** choisi par l'utilisateur, selon `QA/BILAN.md`, puis mets à jour `QA/PROGRESSION.md`. Le bilan contient toujours, dans le style choisi :
 
 ```text
 🔴/🟠/🟢 VERDICT · <mise à jour>
@@ -241,7 +244,7 @@ Socle              : <documents créés ou mis à jour>
 Rapport            : <lien>
 ```
 
-Écris en français simple. Un terme technique reçoit quelques mots d'explication la première fois. Le rapport contient, dans l'ordre : verdict, périmètre et accord reçu, environnement, résultats par feature, anomalies par gravité, mesures, ré-audit, non testé, choix faits seul.
+Écris simplement, dans la langue de l'utilisateur. Un terme technique reçoit quelques mots d'explication la première fois. Le rapport contient, dans l'ordre : verdict, périmètre et accord reçu, environnement, résultats par feature, anomalies par gravité, mesures, ré-audit, non testé, choix faits seul.
 
 ## 9. Avant de rendre
 
@@ -251,6 +254,7 @@ Rapport            : <lien>
 - [ ] Chaque PASS a tourné pendant cette campagne et a une preuve.
 - [ ] Le ré-audit est fait, indépendant ou signalé comme non indépendant.
 - [ ] Les vraies sauvegardes et le travail des autres chats sont intacts.
+- [ ] Le bilan suit le style choisi et dit la même vérité que le rapport.
 - [ ] Matrice, journal et socle à jour ; ce qui n'est pas testé est écrit.
 
 ## 10. Repères utilisés

@@ -16,4 +16,4 @@ Sans la réponse de l'utilisateur, ne lance rien : rends le message de demande p
 
 Avec OUI, écris seulement dans `QA/`, `Docs/`, `Logs/QA/`, la documentation et les dossiers de tests. Le code du projet ne change qu'avec OUI + CORRIGE.
 
-Charge le skill adapté, s'il existe, avant d'écrire un test ou une correction. Termine par le résumé de la partie 8 et le chemin du rapport. En mission `CAMPAGNE`, rappelle que le ré-audit reste à faire par une autre instance.
+Charge le skill adapté, s'il existe, avant d'écrire un test ou une correction. Termine par les éléments du bilan (partie 8) et le chemin du rapport : l'agent principal les met dans le style choisi, selon `QA/BILAN.md`. En mission `CAMPAGNE`, rappelle que le ré-audit reste à faire par une autre instance.
