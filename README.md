@@ -1,53 +1,119 @@
-# 🔴 QA Red Team Agent
+# QA Red Team Agent
 
-> Casser le jeu avant les joueurs. À chaque mise à jour, avec ton accord.
+Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
-Un agent de test pour jeux vidéo, écrit en Markdown et lisible par Claude Code, Codex, Cursor, Gemini CLI et GitHub Copilot. Par **Dead Stump Studio**.
+**Statut** : v1.1, expérimental · **Points d'entrée** : Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot · **Dépendances** : aucune
+
+## Pourquoi
+
+Un assistant IA qui vient d'écrire du code est mal placé pour le juger : il teste surtout le cas nominal, oublie les features existantes et annonce parfois « testé » sans avoir rien exécuté. Cet agent répond à ces trois problèmes :
+
+| Problème | Réponse |
+|---|---|
+| Biais de l'auteur | Posture adversariale, puis ré-audit par une instance au contexte neuf |
+| Régressions silencieuses | Matrice de régression versionnée, reprise à chaque mise à jour |
+| Faux « testé » | Aucun PASS sans preuve d'exécution ; le reste est déclaré `NON TESTÉ` |
+
+## Fonctionnement
 
 ```mermaid
 flowchart LR
-    A[Mise à jour finie] --> B[L'IA lit specs,<br/>workflow et diff]
-    B --> S[Elle écrit la doc<br/>qui manque]
-    S --> C{Je peux tester ?}
-    C -->|NON| N[Noté au journal]
-    C -->|OUI| D[Anciennes +<br/>nouvelles features]
-    D --> E[Attaques<br/>Red Team]
-    E --> F[Ré-audit<br/>obligatoire]
-    F --> G{{GO / RÉSERVE / NO-GO}}
-    G --> H[Tu décides<br/>du commit]
+    A[Changement terminé] --> B[Analyse d'impact<br/>lecture seule]
+    B --> C{Accord humain}
+    C -->|NON| N[Journal]
+    C -->|OUI| D[Smoke +<br/>régression]
+    D --> E[Nouvelles features +<br/>attaques]
+    E --> F[Ré-audit]
+    F --> G{{GO · RÉSERVE · NO-GO}}
 ```
 
-## Ce qu'il fait
+1. **Test basis** : l'agent cherche et lit lui-même les specs, workflows, conventions et le diff.
+2. **Socle** : il rédige les documents manquants (workflow, conventions, zones à risque, catalogue de composants) et marque chaque affirmation `[décidé]`, `[constaté]` ou `[proposé]`.
+3. **Consent gate** : il présente le périmètre et attend une réponse explicite.
+4. **Campagne** : smoke, régression, tests des nouvelles features, attaques, puis non fonctionnel (performance, build, accessibilité, sécurité).
+5. **Ré-audit** : chaque anomalie bloquante ou majeure est rejouée et chaque succès critique est remis en cause.
+6. **Verdict** : rapport, matrice et journal sont mis à jour dans le dépôt.
 
-- **Il lit tout seul** le cahier des charges, le workflow, la documentation et les changements.
-- **Il crée ce qui manque** : workflow, conventions, maintenabilité, zones à bugs, bibliothèque de composants.
-- **Il demande avant de tester**, une seule fois par mise à jour.
-- **Il teste l'ancien et le nouveau**, puis attaque : sauvegardes, timing, entrées, physique, affichage, sécurité.
-- **Il se fait ré-auditer** et rend un verdict avec des preuves.
+### Niveaux d'autorisation
 
-| Tu réponds | L'IA fait |
+| Réponse | Tests et rapport | Modification du code | Commit |
+|---|---|---|---|
+| `OUI` | Oui | Non | Non |
+| `OUI + CORRIGE` | Oui | Bugs confirmés, dans le périmètre | Non |
+| `NON` | Non, le refus est noté au journal | Non | Non |
+
+Le commit relève toujours d'une décision humaine séparée. Sans humain pour répondre (CI, tâche planifiée), la réponse est `NON`.
+
+### Règles de release
+
+| Verdict | Condition |
 |---|---|
-| **OUI** | Teste tout, ré-audite, rend un rapport. Ne touche pas au code. |
-| **OUI + CORRIGE** | Teste, corrige les bugs confirmés, re-teste, ré-audite. |
-| **NON** | Ne lance rien et le note. |
+| 🟢 **GO** | Tous les P0 passent, aucun S1 ni S2 ouvert, ré-audit effectué, features touchées testées |
+| 🟠 **GO sous réserve** | Tous les P0 touchés passent, aucun S1 ni S2 ouvert ; il reste des S3 ou des lignes non testées, toutes citées |
+| 🔴 **NO-GO** | Un S1 ou S2 ouvert, un P0 touché en échec, bloqué ou non testé, ou d'anciennes données illisibles |
 
-## Installer dans un projet
+Gravité : S1 bloquant, S2 majeur, S3 mineur, S4 cosmétique. Les définitions exactes sont dans le [mandat](QA/MANDAT_RED_TEAM.md).
 
-1. Copie `QA/`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` et `.claude/agents/qa-red-team.md` à la racine du projet.
-2. Si un de ces fichiers existe déjà, ajoute le contenu au tien au lieu de le remplacer.
-3. Ajoute la ligne `@AGENTS.md` dans ton `CLAUDE.md`.
-4. Écris « **Lance la QA** ». Au premier passage, l'agent remplit la matrice et l'état du socle pour ton projet.
+## Installation
 
-## Les fichiers
+Depuis la racine de ce dépôt, sous Windows. Les fichiers déjà présents dans le projet cible ne sont pas remplacés :
 
-| Fichier | Rôle |
-|---|---|
-| [QA/MANDAT_RED_TEAM.md](QA/MANDAT_RED_TEAM.md) | Le prompt : rôle, méthode, attaques, preuves, verdict |
-| [QA/SOCLE_PROJET.md](QA/SOCLE_PROJET.md) | Ce que l'agent crée quand il manque |
-| [QA/MATRICE_REGRESSION.md](QA/MATRICE_REGRESSION.md) | Les features à re-tester |
-| [QA/JOURNAL_QA.md](QA/JOURNAL_QA.md) | Tes réponses et les verdicts |
-| [AGENTS.md](AGENTS.md) | La porte d'entrée commune à toutes les IA |
+```powershell
+robocopy . "C:\chemin\vers\projet" /E /XC /XN /XO /XD .git /XF README.md CLAUDE.md
+```
 
-## Limites
+`robocopy` renvoie le code 1 quand la copie a réussi. Ensuite :
 
-Ce sont des consignes, pas un verrou : une IA peut en oublier une. L'agent n'a pas encore terminé de campagne complète. Il ne remplace ni un vrai playtest, ni une certification de plateforme.
+1. Pour Claude Code, ajouter la ligne `@AGENTS.md` dans le `CLAUDE.md` du projet.
+2. Si le projet avait déjà un `AGENTS.md`, un `GEMINI.md` ou un `copilot-instructions.md`, y reporter le contenu à la main.
+
+## Utilisation
+
+L'agent est conçu pour se déclencher à la fin de chaque changement. Pour lancer une campagne à la main, écrire dans le chat :
+
+```text
+Lance la QA
+```
+
+Au premier passage, il remplit la matrice et l'état du socle à partir du projet.
+
+## Architecture
+
+```text
+.
+├── AGENTS.md                        Point d'entrée commun : déclencheur et consent gate
+├── CLAUDE.md                        Adaptateur Claude Code (importe AGENTS.md)
+├── GEMINI.md                        Adaptateur Gemini CLI (importe AGENTS.md)
+├── .github/copilot-instructions.md  Adaptateur GitHub Copilot
+├── .claude/agents/qa-red-team.md    Sous-agent Claude Code : campagne ou ré-audit
+└── QA/
+    ├── MANDAT_RED_TEAM.md           Source unique de la méthode
+    ├── SOCLE_PROJET.md              Documents attendus et règles de création
+    ├── MATRICE_REGRESSION.md        Features, critères, couverture, verdicts
+    ├── JOURNAL_QA.md                Accords reçus et verdicts
+    └── rapports/                    Un rapport par campagne
+```
+
+### Choix de conception
+
+- **Source unique** : les adaptateurs renvoient au mandat au lieu de le recopier. La méthode se modifie à un seul endroit.
+- **État dans le dépôt** : la matrice et le journal sont versionnés avec le code. Une autre IA peut reprendre la campagne suivante.
+- **Markdown seul** : rien à installer, relecture possible en pull request, aucun verrouillage chez un fournisseur.
+- **Séparation des rôles** : l'instance qui teste n'est pas celle qui valide, quand l'outil permet les sous-agents.
+
+## Techniques et références
+
+Risk-based testing, partitions d'équivalence, valeurs limites, transitions d'états, pairwise, property-based testing, tests exploratoires par charte (SBTM), injection de fautes et soak testing.
+
+Le vocabulaire et les critères s'appuient sur l'ISTQB, ISO/IEC 25010, ISO/IEC/IEEE 29119-3, CWE et les Xbox Accessibility Guidelines. Ce sont des repères : le projet ne revendique aucune certification.
+
+## Limites connues
+
+- Le consent gate repose sur des instructions, pas sur un contrôle technique. Un modèle peut s'en écarter.
+- Le ré-audit n'est indépendant que si l'outil prend en charge les sous-agents. Sinon, le rapport le signale.
+- Aucune campagne complète n'a encore été menée à terme avec cette version, et tous les points d'entrée n'ont pas été essayés.
+- L'agent ne remplace ni un playtest humain, ni une certification de plateforme.
+
+## Auteur
+
+[Paria-hub](https://github.com/Paria-hub), Dead Stump Studio. Conçu avec l'aide de Claude.
