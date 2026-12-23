@@ -65,10 +65,14 @@ RENDRE    : <ID · gravité · étapes · attendu · obtenu · preuve · fichier
 
 | Qui | Lit |
 |---|---|
-| **Agent principal, avant l'accord** | `CARTE_PROJET.md`, la matrice et le diff |
+| **Agent principal, avant l'accord** | Rien s'il a fait le changement lui-même, à part ses lignes de la matrice. Sinon, la note de `RELAIS.md`. |
 | **Agent principal, après l'accord** | Le mandat, une fois. `EQUIPE.md` à partir de 2 agents. `SOCLE_PROJET.md` seulement s'il manque un document. `BILAN.md` seulement à la fin. |
 | **Spécialiste** | Sa fiche et le code cité |
 | **Juge** | Sa fiche, le rapport, et les passages de spec cités comme preuves |
+
+Un spécialiste peut hériter de la conversation si l'outil le permet : il n'a alors besoin que de son rôle. **Jamais le juge** : il doit douter de ce que le chat croit savoir.
+
+Pour tester, un agent ouvre toujours le code qu'il attaque et lance le jeu. Ce qu'on supprime, c'est la relecture des documents, pas la preuve.
 
 Un agent qui a besoin d'une règle absente de sa fiche cherche le mot dans le mandat et lit seulement ce passage.
 

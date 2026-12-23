@@ -7,7 +7,7 @@
 
 Agente de QA adversarial para proyectos de videojuegos, definido por completo en Markdown e independiente del modelo. Ejecuta la regresión, ataca las funciones nuevas y emite un veredicto de publicación con pruebas, tras la aprobación humana de cada campaña.
 
-**Estado**: v1.4, experimental · **Dependencias**: ninguna · **Licencia**: MIT
+**Estado**: PRE ALPHA TEST · **Dependencias**: ninguna · **Licencia**: MIT
 
 ## Por qué
 
@@ -100,7 +100,7 @@ Más agentes aportan más puntos de vista y gastan más tokens. Tú decides, y e
 | **DÚO** (por defecto) | 2 | La mayoría de los cambios | Un probador y después un juez que no ha visto el trabajo |
 | **EQUIPO** | 3 a 6 | Antes de una demo o un lanzamiento | Especialistas y después el juez |
 
-Nadie lo relee todo: el agente principal lee una vez y da a cada agente una ficha de 40 líneas como máximo.
+Nadie lo relee todo. El chat que hizo el cambio ya lo conoce y deja una nota de 8 líneas para los demás; cada agente recibe una ficha de 40 líneas como máximo.
 
 ## Dos estilos de informe
 

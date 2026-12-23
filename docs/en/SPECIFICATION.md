@@ -22,6 +22,7 @@ Someone building a game with an AI cannot always tell whether an update broke so
 | **ACC-04** | No commit without a separate decision by the user | M | Mandate §2 | 📝 |
 | **LIR-01** | The agent finds and reads specs, workflow, conventions and changes by itself | M | Mandate §3 | 📝 |
 | **LIR-02** | It writes the foundation documents that are missing | M | `QA/SOCLE_PROJET.md` | 📝 |
+| **LIR-03** | A chat does not reread what it already knows; other chats read its handoff note | M | `QA/RELAIS.md`, `QA/CARTE_PROJET.md` | 📝 |
 | **TST-01** | It tests existing and new features on every update | M | Mandate §5, matrix | 📝 |
 | **TST-02** | It always re-audits its own work | M | Mandate §5, phase F | 📝 |
 | **TST-03** | A PASS has proof of execution | M | Mandate §6 | 📝 |

@@ -7,7 +7,7 @@
 
 An adversarial QA agent for game projects, defined entirely in Markdown and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
-**Status**: v1.4, experimental · **Dependencies**: none · **License**: MIT
+**Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 
 ## Why
 
@@ -108,7 +108,7 @@ More agents bring more points of view and use more tokens. You decide, and the a
 | **DUO** (default) | 2 | Most updates | A tester, then a judge who has not seen the work being done |
 | **TEAM** | 3 to 6 | Before a demo or a release | Specialists for specs, data, gameplay, performance and the beginner's view, then the judge |
 
-Nobody rereads everything: the main agent reads once, keeps a project map, and gives each agent a brief of 40 lines at most. Change at any time with "eco mode" or "4 agents". Rules: [QA/EQUIPE.md](QA/EQUIPE.md).
+Nobody rereads everything. The chat that made the change already knows it and leaves an 8-line note for the others; each agent gets a brief of 40 lines at most. Change at any time with "eco mode" or "4 agents". Rules: [QA/EQUIPE.md](QA/EQUIPE.md).
 
 ## Two report styles
 

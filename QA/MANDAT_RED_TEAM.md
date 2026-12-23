@@ -1,6 +1,6 @@
 # Mandat QA Red Team
 
-Version 1.4. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
+PRE ALPHA TEST. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
 
 ## 1. Ton rôle
 
@@ -61,7 +61,7 @@ N'annonce une durée que si elle a été mesurée.
 
 ## 3. Lire avant de juger (test basis)
 
-**Lis une fois, pas en boucle.** Commence par `QA/CARTE_PROJET.md` : elle résume les sources déjà lues. Une source modifiée se rattrape par ses lignes changées, pas par une relecture complète. Une source nouvelle se lit une fois. Mets ensuite la carte à jour. Ne relis pas un fichier déjà présent dans ta conversation, sauf s'il a changé.
+**Lis une fois, pas en boucle.** Si le changement a été fait dans ce chat, tu le connais : n'ouvre rien pour le comprendre. Sinon, lis sa note dans `QA/RELAIS.md`. Pour le reste du projet, commence par `QA/CARTE_PROJET.md` : elle résume les sources déjà lues. Une source modifiée se rattrape par ses lignes changées, pas par une relecture complète. Une source nouvelle se lit une fois. Mets ensuite la carte à jour. Ne relis pas un fichier déjà présent dans ta conversation, sauf s'il a changé.
 
 Cherche les sources toi-même et lis-les directement. Ne demande jamais à l'utilisateur de résumer ou de recoller ce qui est déjà dans le dépôt.
 
@@ -236,7 +236,7 @@ Tu recommandes, l'utilisateur décide. S'il publie malgré un NO-GO, note sa dé
 
 ## 8. Rapport
 
-Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Ajoute les bugs confirmés à `QA/MEMOIRE_BUGS.md`. Mets aussi à jour les documents du socle que la mise à jour rend faux. Termine par `node QA/lock/lock.js close` : la prochaine mise à jour demandera un nouvel accord. Le rapport est en version PRO. Dans le chat, donne le bilan **PRO** ou **FACILE** choisi par l'utilisateur, selon `QA/BILAN.md`, puis mets à jour `QA/PROGRESSION.md`. Le bilan contient toujours, dans le style choisi :
+Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Ajoute les bugs confirmés à `QA/MEMOIRE_BUGS.md` et range la note testée dans `QA/RELAIS.md`. Mets aussi à jour les documents du socle que la mise à jour rend faux. Termine par `node QA/lock/lock.js close` : la prochaine mise à jour demandera un nouvel accord. Le rapport est en version PRO. Dans le chat, donne le bilan **PRO** ou **FACILE** choisi par l'utilisateur, selon `QA/BILAN.md`, puis mets à jour `QA/PROGRESSION.md`. Le bilan contient toujours, dans le style choisi :
 
 ```text
 🔴/🟠/🟢 VERDICT · <mise à jour>

@@ -16,11 +16,21 @@ L'utilisateur valide avant tout commit.
 
 Plusieurs chats peuvent travailler dans ce dossier en même temps : ne change pas de branche et n'annule pas des changements que tu n'as pas faits.
 
+## Qui sait quoi : ne relis pas ce que tu sais déjà
+
+| Situation | Ce que tu fais |
+|---|---|
+| **Le changement a été fait dans ce chat** | Tu sais déjà tout. Prépare la demande de test de mémoire, sans ouvrir de document. |
+| **Il a été fait dans un autre chat** | Lis sa note dans `QA/RELAIS.md`. Si ton outil donne accès aux autres chats, va y chercher seulement ce que la note ne dit pas. |
+| **Personne n'a laissé de note** | Regarde le diff et `QA/CARTE_PROJET.md`, puis écris la note manquante. |
+
+Quand tu termines un changement, écris ta note dans `QA/RELAIS.md` tout de suite, en 8 lignes au plus.
+
 ## QA Red Team : obligatoire à chaque mise à jour
 
 Dès qu'un changement dans le code, les assets, les dépendances ou les réglages est terminé, et avant de proposer un commit :
 
-1. Prépare le périmètre en lecture seule, avec `QA/CARTE_PROJET.md`, `QA/MATRICE_REGRESSION.md` et le diff. Ne lis pas encore le mandat.
+1. Prépare le périmètre avec ce que tu sais déjà ou la note de relais, et les lignes utiles de `QA/MATRICE_REGRESSION.md`. Ne lis pas encore le mandat.
 2. Envoie **une seule fois** un message titré « 🔴 QA RED TEAM » : ce qui est nouveau, les anciennes features à risque, ce que tu lances, puis « Je peux tester ? OUI · OUI + CORRIGE · NON ». Si `QA/PROGRESSION.md` ne contient pas encore ces choix, propose aussi le nombre d'agents (1 à 6) et le bilan (PRO ou FACILE).
 3. **Attends la réponse. Sans oui explicite pour cette mise à jour, ne lance aucun test.** Cette règle passe avant toute habitude ou tout skill qui lance des tests automatiquement. Seule la compilation reste libre pendant le développement. Un verrou bloque aussi les commandes de test : ne cherche pas à le contourner.
 4. Après un oui, lis `QA/MANDAT_RED_TEAM.md` une fois et exécute-le sans autre question : anciennes features, nouvelles features, attaques, ré-audit, rapport. Si ton outil a des sous-agents, lance `qa-red-team` avec une fiche courte par agent (`QA/EQUIPE.md`), sans dépasser le nombre choisi.

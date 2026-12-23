@@ -37,6 +37,8 @@ flowchart LR
 | `BILAN.md` | Bilans PRO et FACILE | Le projet |
 | `SOCLE_PROJET.md` | Documents de base attendus | Le projet, puis l'IA |
 | `MATRICE_REGRESSION.md` | Features à re-tester | L'IA, dans chaque jeu |
+| `CARTE_PROJET.md` | Résumé du projet, lu à la place des documents | L'IA, dans chaque jeu |
+| `RELAIS.md` | Note laissée par chaque chat après un changement | L'IA, dans chaque jeu |
 | `MEMOIRE_BUGS.md` | Erreurs qui reviennent | L'IA, dans chaque jeu |
 | `JOURNAL_QA.md` | Accords et verdicts | L'IA, dans chaque jeu |
 | `PROGRESSION.md` | Préférences et mots appris | L'IA et l'utilisateur |

@@ -7,7 +7,7 @@
 
 Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
-**Statut** : v1.4, expérimental · **Dépendances** : aucune · **Licence** : MIT
+**Statut** : PRE ALPHA TEST · **Dépendances** : aucune · **Licence** : MIT
 
 ## Pourquoi
 
@@ -108,7 +108,7 @@ Plus d'agents apportent plus de regards et utilisent plus de tokens. C'est toi q
 | **DUO** (par défaut) | 2 | La plupart des mises à jour | Un testeur, puis un juge qui n'a pas vu le travail se faire |
 | **ÉQUIPE** | 3 à 6 | Avant une démo ou une sortie | Des spécialistes (specs, données, gameplay, lenteurs, regard débutant), puis le juge |
 
-Personne ne relit tout : l'agent principal lit une fois, garde une carte du projet et donne à chaque agent une fiche de 40 lignes au plus. On change quand on veut avec « mode éco » ou « 4 agents ». Règles : [QA/EQUIPE.md](../../QA/EQUIPE.md).
+Personne ne relit tout. Le chat qui a fait le changement le connaît déjà et laisse une note de 8 lignes aux autres ; chaque agent reçoit une fiche de 40 lignes au plus. On change quand on veut avec « mode éco » ou « 4 agents ». Règles : [QA/EQUIPE.md](../../QA/EQUIPE.md).
 
 ## Deux styles de bilan
 

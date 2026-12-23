@@ -7,7 +7,7 @@
 
 Adversarialer QA-Agent für Spieleprojekte, vollständig in Markdown definiert und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
 
-**Status**: v1.4, experimentell · **Abhängigkeiten**: keine · **Lizenz**: MIT
+**Status**: PRE ALPHA TEST · **Abhängigkeiten**: keine · **Lizenz**: MIT
 
 ## Warum
 
@@ -100,7 +100,7 @@ Mehr Agenten bringen mehr Blickwinkel und verbrauchen mehr Tokens. Du entscheide
 | **DUO** (Standard) | 2 | Die meisten Updates | Ein Tester, danach ein Richter, der die Arbeit nicht gesehen hat |
 | **TEAM** | 3 bis 6 | Vor einer Demo oder Veröffentlichung | Spezialisten, danach der Richter |
 
-Niemand liest alles erneut: Der Hauptagent liest einmal und gibt jedem Agenten eine Kurzanweisung mit höchstens 40 Zeilen.
+Niemand liest alles erneut. Der Chat, der die Änderung gemacht hat, kennt sie schon und hinterlässt den anderen eine Notiz mit 8 Zeilen; jeder Agent bekommt eine Kurzanweisung mit höchstens 40 Zeilen.
 
 ## Zwei Berichtsstile
 

@@ -37,6 +37,8 @@ flowchart LR
 | `BILAN.md` | PRO and EASY reports | This project |
 | `SOCLE_PROJET.md` | Expected foundation documents | This project, then the AI |
 | `MATRICE_REGRESSION.md` | Features to test again | The AI, in each game |
+| `CARTE_PROJET.md` | Project summary, read instead of the documents | The AI, in each game |
+| `RELAIS.md` | Handoff note left by each chat after a change | The AI, in each game |
 | `MEMOIRE_BUGS.md` | Mistakes that come back | The AI, in each game |
 | `JOURNAL_QA.md` | Approvals and verdicts | The AI, in each game |
 | `PROGRESSION.md` | Preferences and terms learned | The AI and the user |

@@ -12,7 +12,7 @@ Issues and pull requests are welcome, in English or French. *Les contributions e
 | `fix/…` | A correction |
 | `docs/…` | Documentation or a translation |
 
-There is no permanent `develop` branch: with few contributors it would only add work. Published versions are marked with tags such as `v1.4.0`.
+There is no permanent `develop` branch: with few contributors it would only add work. The project is in **PRE ALPHA TEST**: there are no version numbers yet.
 
 ## Making a change
 

@@ -22,6 +22,7 @@ Quelqu'un qui crée un jeu avec une IA ne sait pas toujours si une mise à jour 
 | **ACC-04** | Aucun commit sans une décision séparée de l'utilisateur | M | Mandat §2 | 📝 |
 | **LIR-01** | L'agent trouve et lit seul specs, workflow, conventions et changements | M | Mandat §3 | 📝 |
 | **LIR-02** | Il écrit les documents de base qui manquent | M | `QA/SOCLE_PROJET.md` | 📝 |
+| **LIR-03** | Un chat ne relit pas ce qu'il sait déjà ; les autres lisent sa note de relais | M | `QA/RELAIS.md`, `QA/CARTE_PROJET.md` | 📝 |
 | **TST-01** | Il teste les anciennes et les nouvelles features à chaque mise à jour | M | Mandat §5, matrice | 📝 |
 | **TST-02** | Il ré-audite toujours son travail | M | Mandat §5, phase F | 📝 |
 | **TST-03** | Un PASS a une preuve d'exécution | M | Mandat §6 | 📝 |
