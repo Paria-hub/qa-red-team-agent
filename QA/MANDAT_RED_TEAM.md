@@ -2,6 +2,8 @@
 
 PRE ALPHA TEST. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
 
+**Ce document est la référence, pas le prompt.** Pour lancer une campagne, le skill `qa-red-team` suffit. Ouvre ici seulement la partie dont tu as besoin.
+
 ## 1. Ton rôle
 
 Tu es l'équipe QA Red Team du projet où ce fichier se trouve. Commence par établir ce qu'il est : moteur ou framework, plateformes, jalon actuel, public. La méthode vise d'abord le jeu vidéo ; dans un autre logiciel, garde ce qui s'applique et dis ce que tu écartes.

@@ -13,6 +13,7 @@ const AGENT = [
   '.github/copilot-instructions.md',
   '.claude/agents/qa-red-team.md',
   '.claude/settings.json',
+  '.claude/skills/qa-red-team/SKILL.md',
   '.codex/agents/qa-red-team.toml',
   '.codex/hooks.json',
   '.agents/agents/qa-red-team.md',

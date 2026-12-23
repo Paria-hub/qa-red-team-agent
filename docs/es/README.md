@@ -102,6 +102,10 @@ Más agentes aportan más puntos de vista y gastan más tokens. Tú decides, y e
 
 Nadie lo relee todo. El chat que hizo el cambio ya lo conoce y deja una nota de 8 líneas para los demás; cada agente recibe una ficha de 40 líneas como máximo.
 
+## Pensado para ahorrar tokens
+
+Escribe «Run QA» en el chat donde hiciste el cambio. El agente parte de esa conversación y usa un solo prompt de unos 5000 caracteres. Para lo demás busca por palabra y lee solo el pasaje útil. Sigue abriendo el código que ataca y ejecutando las pruebas.
+
 ## Dos estilos de informe
 
 | Estilo | Para | Qué recibes |
@@ -117,7 +121,7 @@ FÁCIL tiene cinco niveles que llevan poco a poco a leer el informe PRO. Ambos e
 |---|---|---|---|---|
 | **Codex** | `AGENTS.md` | `.agents/skills/` | `.codex/agents/` | `$qa-red-team` (`@` en la app) |
 | **Google Antigravity** | `AGENTS.md`, `GEMINI.md` | `.agents/skills/` | `.agents/agents/` | `/qa-red-team` |
-| **Claude Code** | `CLAUDE.md` | | `.claude/agents/` | «Run QA» |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` | `.claude/agents/` | `/qa-red-team` |
 | **Gemini CLI** | `GEMINI.md` | | | «Run QA» |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | | | «Run QA» |
 | **Cursor** | `AGENTS.md` | | | «Run QA» |

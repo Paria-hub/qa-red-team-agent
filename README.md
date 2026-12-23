@@ -110,6 +110,19 @@ More agents bring more points of view and use more tokens. You decide, and the a
 
 Nobody rereads everything. The chat that made the change already knows it and leaves an 8-line note for the others; each agent gets a brief of 40 lines at most. Change at any time with "eco mode" or "4 agents". Rules: [QA/EQUIPE.md](QA/EQUIPE.md).
 
+## Built to save tokens
+
+Send "Run QA" in the chat where you made the change. The agent starts from that conversation: it already knows the goal, your decisions and the files involved.
+
+| It needs | It uses |
+|---|---|
+| To understand the change | The current conversation, then an 8-line note if another chat made it |
+| The method | One self-contained prompt of about 5,000 characters |
+| A detail of the project | A keyword search and the matching passage, not the whole file |
+| To brief another agent | 40 lines at most |
+
+It still opens the code it attacks and runs the tests: what goes away is rereading, not proof. A test in this repository fails if the loaded files grow past their limit.
+
 ## Two report styles
 
 | Style | For | What you get |
@@ -125,7 +138,7 @@ EASY has five levels that lead gradually to reading the PRO report. The agent su
 |---|---|---|---|---|
 | **Codex** | `AGENTS.md` | `.agents/skills/` | `.codex/agents/` | `$qa-red-team` (`@` in the app) |
 | **Google Antigravity** | `AGENTS.md`, `GEMINI.md` | `.agents/skills/` | `.agents/agents/` | `/qa-red-team` |
-| **Claude Code** | `CLAUDE.md` | | `.claude/agents/` | "Run QA" |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` | `.claude/agents/` | `/qa-red-team` |
 | **Gemini CLI** | `GEMINI.md` | | | "Run QA" |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | | | "Run QA" |
 | **Cursor** | `AGENTS.md` | | | "Run QA" |

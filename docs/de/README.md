@@ -102,6 +102,10 @@ Mehr Agenten bringen mehr Blickwinkel und verbrauchen mehr Tokens. Du entscheide
 
 Niemand liest alles erneut. Der Chat, der die Änderung gemacht hat, kennt sie schon und hinterlässt den anderen eine Notiz mit 8 Zeilen; jeder Agent bekommt eine Kurzanweisung mit höchstens 40 Zeilen.
 
+## Token-sparend gebaut
+
+Schreibe „Run QA“ in den Chat, in dem die Änderung entstanden ist. Der Agent geht von diesem Gespräch aus und nutzt einen einzigen Prompt mit rund 5.000 Zeichen. Für alles andere sucht er nach Stichwörtern und liest nur die passende Stelle. Den angegriffenen Code öffnet er weiterhin und führt die Tests aus.
+
 ## Zwei Berichtsstile
 
 | Stil | Für | Inhalt |
@@ -117,7 +121,7 @@ EINFACH führt in fünf Stufen nach und nach zum Lesen des PRO-Berichts. Beide S
 |---|---|---|---|---|
 | **Codex** | `AGENTS.md` | `.agents/skills/` | `.codex/agents/` | `$qa-red-team` (`@` in der App) |
 | **Google Antigravity** | `AGENTS.md`, `GEMINI.md` | `.agents/skills/` | `.agents/agents/` | `/qa-red-team` |
-| **Claude Code** | `CLAUDE.md` | | `.claude/agents/` | „Run QA“ |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` | `.claude/agents/` | `/qa-red-team` |
 | **Gemini CLI** | `GEMINI.md` | | | „Run QA“ |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | | | „Run QA“ |
 | **Cursor** | `AGENTS.md` | | | „Run QA“ |

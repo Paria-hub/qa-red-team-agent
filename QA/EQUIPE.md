@@ -39,7 +39,7 @@ Complément de la partie 5 du `MANDAT_RED_TEAM.md`. Plus d'agents, c'est plus de
 ## Travailler sans se gêner
 
 1. L'agent principal organise et parle à l'utilisateur. Il ne compte pas dans le nombre, sauf en mode ÉCO où il fait tout.
-2. Il lit la méthode et le projet **une seule fois**, puis écrit une fiche par agent (voir plus bas).
+2. Il part de la conversation, puis écrit une fiche par agent (voir plus bas).
 3. **Un seul agent à la fois** utilise l'éditeur, lance les tests ou modifie des fichiers. Les autres lisent et préparent leurs attaques.
 4. Chaque agent rend ses anomalies au format de la partie 6 du mandat, sans recopier de longs journaux.
 5. L'agent principal réunit les doublons. Deux agents d'accord ne font pas une preuve : il faut toujours reproduire.
@@ -66,7 +66,7 @@ RENDRE    : <ID · gravité · étapes · attendu · obtenu · preuve · fichier
 | Qui | Lit |
 |---|---|
 | **Agent principal, avant l'accord** | Rien s'il a fait le changement lui-même, à part ses lignes de la matrice. Sinon, la note de `RELAIS.md`. |
-| **Agent principal, après l'accord** | Le mandat, une fois. `EQUIPE.md` à partir de 2 agents. `SOCLE_PROJET.md` seulement s'il manque un document. `BILAN.md` seulement à la fin. |
+| **Agent principal, après l'accord** | Le skill `qa-red-team`, rien d'autre. Il ouvre une partie du mandat seulement si une règle lui manque. |
 | **Spécialiste** | Sa fiche et le code cité |
 | **Juge** | Sa fiche, le rapport, et les passages de spec cités comme preuves |
 

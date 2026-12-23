@@ -35,7 +35,7 @@ function readAnswer(prompt, asked) {
   const text = plain(prompt);
   if (/^(?:non|no|nein|stop)$/.test(text)) return 'no';
   if (new RegExp(`^${YES} ?\\+ ?${FIX}\\b`).test(text)) return 'fix';
-  if (/^(?:lance la qa|run qa)\b/.test(text)) return new RegExp(`\\b${FIX}\\b`).test(text) ? 'fix' : 'test';
+  if (/^(?:lance la qa|run qa|[/$@]qa-red-team)\b/.test(text)) return new RegExp(`\\b${FIX}\\b`).test(text) ? 'fix' : 'test';
   if (new RegExp(`^${YES} qa$`).test(text)) return 'test';
   if (asked && new RegExp(`^${YES}(?:$|[ ,])`).test(text)) return 'test';
   return null;

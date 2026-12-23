@@ -110,6 +110,19 @@ Plus d'agents apportent plus de regards et utilisent plus de tokens. C'est toi q
 
 Personne ne relit tout. Le chat qui a fait le changement le connaît déjà et laisse une note de 8 lignes aux autres ; chaque agent reçoit une fiche de 40 lignes au plus. On change quand on veut avec « mode éco » ou « 4 agents ». Règles : [QA/EQUIPE.md](../../QA/EQUIPE.md).
 
+## Conçu pour économiser des tokens
+
+Écris « Lance la QA » dans le chat où le changement a été fait. L'agent part de cette conversation : il connaît déjà l'objectif, tes choix et les fichiers concernés.
+
+| Il a besoin | Il utilise |
+|---|---|
+| De comprendre le changement | La conversation, puis une note de 8 lignes si un autre chat l'a fait |
+| De la méthode | Un seul prompt autonome, d'environ 5 000 caractères |
+| D'un détail du projet | Une recherche par mot et le passage trouvé, pas le fichier entier |
+| D'informer un autre agent | 40 lignes au plus |
+
+Il ouvre quand même le code qu'il attaque et lance les tests : on supprime la relecture, pas la preuve. Un test de ce dépôt échoue si les fichiers chargés dépassent leur limite.
+
 ## Deux styles de bilan
 
 | Style | Pour | Ce que tu reçois |
@@ -125,7 +138,7 @@ FACILE compte cinq niveaux qui mènent peu à peu à la lecture du bilan PRO. L'
 |---|---|---|---|---|
 | **Codex** | `AGENTS.md` | `.agents/skills/` | `.codex/agents/` | `$qa-red-team` (`@` dans l'app) |
 | **Google Antigravity** | `AGENTS.md`, `GEMINI.md` | `.agents/skills/` | `.agents/agents/` | `/qa-red-team` |
-| **Claude Code** | `CLAUDE.md` | | `.claude/agents/` | « Lance la QA » |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` | `.claude/agents/` | `/qa-red-team` |
 | **Gemini CLI** | `GEMINI.md` | | | « Lance la QA » |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | | | « Lance la QA » |
 | **Cursor** | `AGENTS.md` | | | « Lance la QA » |
