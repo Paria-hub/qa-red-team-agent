@@ -5,7 +5,7 @@
 | **🇬🇧 English** | [🇫🇷 Français](docs/fr/README.md) | [🇪🇸 Español](docs/es/README.md) | [🇩🇪 Deutsch](docs/de/README.md) |
 |:-:|:-:|:-:|:-:|
 
-An adversarial QA agent for game projects, defined entirely in Markdown and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
+An adversarial QA agent for game projects, written in plain Markdown, with a small consent lock in JavaScript, and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
 **Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 

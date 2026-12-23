@@ -5,7 +5,7 @@
 | [🇬🇧 English](../../README.md) | [🇫🇷 Français](../fr/README.md) | [🇪🇸 Español](../es/README.md) | **🇩🇪 Deutsch** |
 |:-:|:-:|:-:|:-:|
 
-Adversarialer QA-Agent für Spieleprojekte, vollständig in Markdown definiert und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
+Adversarialer QA-Agent für Spieleprojekte, in Markdown geschrieben, mit einer kleinen Sperre in JavaScript, und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
 
 **Status**: PRE ALPHA TEST · **Abhängigkeiten**: keine · **Lizenz**: MIT
 

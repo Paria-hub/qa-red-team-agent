@@ -5,7 +5,7 @@
 | [🇬🇧 English](../../README.md) | **🇫🇷 Français** | [🇪🇸 Español](../es/README.md) | [🇩🇪 Deutsch](../de/README.md) |
 |:-:|:-:|:-:|:-:|
 
-Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
+Agent de QA adversariale pour projets de jeu vidéo, écrit en Markdown, avec un petit verrou en JavaScript, et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
 **Statut** : PRE ALPHA TEST · **Dépendances** : aucune · **Licence** : MIT
 
