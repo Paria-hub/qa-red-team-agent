@@ -1,6 +1,6 @@
 # Mandat QA Red Team
 
-Version 1.2. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
+Version 1.3. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
 
 ## 1. Ton rôle
 

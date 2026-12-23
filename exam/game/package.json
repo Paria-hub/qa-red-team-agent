@@ -1,0 +1,8 @@
+{
+  "name": "la-cabane",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Mini survival horror, logique de jeu sans affichage",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

@@ -4,7 +4,7 @@
 
 Adversarialer QA-Agent für Spieleprojekte, vollständig in Markdown definiert und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
 
-**Status**: v1.2, experimentell · **Abhängigkeiten**: keine · **Lizenz**: MIT
+**Status**: v1.3, experimentell · **Abhängigkeiten**: keine · **Lizenz**: MIT
 
 ## Warum
 
@@ -19,14 +19,55 @@ Ein KI-Assistent, der gerade Code geschrieben hat, kann ihn schlecht beurteilen:
 ## Ablauf
 
 ```mermaid
-flowchart LR
-    A[Änderung fertig] --> B[Impact-Analyse<br/>nur lesend]
-    B --> C{Menschliche Zustimmung}
-    C -->|NEIN| N[Journal]
-    C -->|JA| D[Smoke +<br/>Regression]
-    D --> E[Neue Features +<br/>Angriffe]
-    E --> F[Re-Audit]
-    F --> G{{GO · MIT VORBEHALT · NO-GO}}
+flowchart TB
+    subgraph P1["1 · Verstehen"]
+        direction LR
+        A["Änderung<br/>fertig"] --> B["Specs, Workflow,<br/>Diff lesen"] --> C["Fehlende Doku<br/>schreiben"] --> D["Risiken<br/>erfassen"]
+    end
+    subgraph P2["2 · Angreifen"]
+        direction LR
+        S["Smoke<br/>+ Build"] --> O["Bestehende<br/>Features"] --> W["Neue<br/>Features"] --> R["Red-Team-<br/>Angriffe"] --> Q["Performance,<br/>Sicherheit,<br/>Barrierefreiheit"]
+    end
+    subgraph P3["3 · Urteilen"]
+        direction LR
+        U["Re-Audit durch<br/>frischen Agenten"] --> V{{"GO · VORBEHALT<br/>· NO-GO"}}
+    end
+    subgraph P4["4 · Erklären und lernen"]
+        direction LR
+        L["Bericht PRO<br/>oder EINFACH"] --> H["Matrix und Journal<br/>aktualisiert"] --> K["Du entscheidest<br/>über den Commit"]
+    end
+    subgraph P5["Prüfung"]
+        direction LR
+        E["10 versteckte Bugs<br/>Note von 100"]
+    end
+    subgraph P6["Geplant, noch nicht gebaut"]
+        direction LR
+        F1["Team aus<br/>Spezialisten"] ~~~ F2["Technische Sperre<br/>für Zustimmung"] ~~~ F3["Gedächtnis für<br/>häufige Bugs"] ~~~ F4["Roboter-<br/>Spieler"]
+    end
+
+    P1 --> G{"Menschliche<br/>Zustimmung"}
+    G -->|"NEIN"| N["Notiert, nichts<br/>wird gestartet"]
+    G -->|"JA oder JA + FIX"| P2
+    P2 --> P3
+    P3 -->|"JA + FIX"| X["Bug beheben,<br/>Test ergänzen"]
+    X -->|"erneut testen, max. 3 Runden"| P2
+    P3 --> P4
+    P4 -.->|"Startpunkt fürs nächste Mal"| P1
+    P5 -.->|"misst den Agenten"| P3
+    P5 ~~~ P6
+
+    classDef read fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    classDef human fill:#9e6a03,stroke:#9e6a03,color:#ffffff
+    classDef attack fill:#b62324,stroke:#b62324,color:#ffffff
+    classDef judge fill:#8250df,stroke:#8250df,color:#ffffff
+    classDef report fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef later fill:#57606a,stroke:#8c959f,color:#ffffff,stroke-dasharray:5 5
+    class A,B,C,D read
+    class G,K human
+    class S,O,W,R,Q,X attack
+    class U,V,E judge
+    class L,H,N report
+    class F1,F2,F3,F4 later
 ```
 
 1. **Testbasis**: sucht und liest Spezifikationen, Workflows, Konventionen und den Diff.
@@ -70,12 +111,25 @@ EINFACH führt in fünf Stufen nach und nach zum Lesen des PRO-Berichts. Beide S
 
 Die Methode ist auf Französisch geschrieben. Der Agent antwortet in deiner Sprache.
 
+## Prüfung
+
+`exam/` enthält ein kleines Survival-Horror-Spiel, dessen Tests alle bestehen, das aber 10 Bugs versteckt. Der Agent muss sie anhand der Spezifikation finden.
+
+```powershell
+node exam/exam.js start "C:\temp\qa-exam"
+```
+```powershell
+node exam/exam.js score "C:\temp\qa-exam"
+```
+
+`start` legt eine Kopie ohne Lösungen an und zeigt die Nachricht zum Absenden. `score` berechnet die Note: **+10** pro gefundenem Bug, **−5** pro Fehlalarm, mit drei Fallen. Benötigt Node.js 20 oder neuer. Die Lösungen liegen offen in `exam/key/`: Die Note zählt nur, wenn der Agent nicht nachgesehen hat.
+
 ## Installation
 
 Im Stammverzeichnis dieses Repositorys, unter Windows. Bereits vorhandene Dateien im Projekt werden nicht ersetzt:
 
 ```powershell
-robocopy . "C:\pfad\zum\projekt" /E /XC /XN /XO /XD .git /XF README*.md CLAUDE.md LICENSE
+robocopy . "C:\pfad\zum\projekt" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
 ```
 
 `robocopy` gibt bei erfolgreicher Kopie den Code 1 zurück. Danach:
@@ -88,7 +142,7 @@ robocopy . "C:\pfad\zum\projekt" /E /XC /XN /XO /XD .git /XF README*.md CLAUDE.m
 
 - Die Zustimmung beruht auf Anweisungen, nicht auf einer technischen Sperre. Ein Modell kann davon abweichen.
 - Das Re-Audit ist nur unabhängig, wenn das Werkzeug Subagenten unterstützt.
-- Mit dieser Version wurde noch keine vollständige Kampagne abgeschlossen.
+- Mit dieser Version wurde noch keine vollständige Kampagne abgeschlossen und keine Prüfungsnote veröffentlicht.
 - Mit Codex CLI 0.166 wurden das Laden von `AGENTS.md` und die Erkennung des Skills geprüft. Die Antigravity-Dateien folgen der Dokumentation, wurden dort aber noch nicht ausgeführt.
 - Der Agent ersetzt weder Playtests mit Menschen noch eine Plattformzertifizierung.
 

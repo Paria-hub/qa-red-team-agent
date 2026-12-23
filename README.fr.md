@@ -4,7 +4,7 @@
 
 Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
-**Statut** : v1.2, expérimental · **Dépendances** : aucune · **Licence** : MIT
+**Statut** : v1.3, expérimental · **Dépendances** : aucune · **Licence** : MIT
 
 ## Pourquoi
 
@@ -19,14 +19,55 @@ Un assistant IA qui vient d'écrire du code est mal placé pour le juger : il te
 ## Fonctionnement
 
 ```mermaid
-flowchart LR
-    A[Changement terminé] --> B[Analyse d'impact<br/>lecture seule]
-    B --> C{Accord humain}
-    C -->|NON| N[Journal]
-    C -->|OUI| D[Smoke +<br/>régression]
-    D --> E[Nouvelles features +<br/>attaques]
-    E --> F[Ré-audit]
-    F --> G{{GO · RÉSERVE · NO-GO}}
+flowchart TB
+    subgraph P1["1 · Comprendre"]
+        direction LR
+        A["Changement<br/>terminé"] --> B["Lire specs,<br/>workflow, diff"] --> C["Écrire les docs<br/>manquantes"] --> D["Repérer<br/>les risques"]
+    end
+    subgraph P2["2 · Attaquer"]
+        direction LR
+        S["Smoke<br/>+ build"] --> O["Anciennes<br/>features"] --> W["Nouvelles<br/>features"] --> R["Attaques<br/>Red Team"] --> Q["Performance,<br/>sécurité,<br/>accessibilité"]
+    end
+    subgraph P3["3 · Juger"]
+        direction LR
+        U["Ré-audit par un<br/>agent neuf"] --> V{{"GO · RÉSERVE<br/>· NO-GO"}}
+    end
+    subgraph P4["4 · Expliquer et apprendre"]
+        direction LR
+        L["Bilan PRO<br/>ou FACILE"] --> H["Matrice et journal<br/>à jour"] --> K["Tu décides<br/>du commit"]
+    end
+    subgraph P5["Examen"]
+        direction LR
+        E["10 bugs cachés<br/>note sur 100"]
+    end
+    subgraph P6["Prévu, pas encore construit"]
+        direction LR
+        F1["Équipe de<br/>spécialistes"] ~~~ F2["Verrou technique<br/>de l'accord"] ~~~ F3["Mémoire des<br/>bugs fréquents"] ~~~ F4["Robot<br/>joueur"]
+    end
+
+    P1 --> G{"Accord<br/>humain"}
+    G -->|"NON"| N["Noté, rien<br/>n'est lancé"]
+    G -->|"OUI ou OUI + CORRIGE"| P2
+    P2 --> P3
+    P3 -->|"OUI + CORRIGE"| X["Corriger le bug<br/>et ajouter son test"]
+    X -->|"re-test, 3 tours maximum"| P2
+    P3 --> P4
+    P4 -.->|"point de départ de la prochaine fois"| P1
+    P5 -.->|"mesure l'agent"| P3
+    P5 ~~~ P6
+
+    classDef read fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    classDef human fill:#9e6a03,stroke:#9e6a03,color:#ffffff
+    classDef attack fill:#b62324,stroke:#b62324,color:#ffffff
+    classDef judge fill:#8250df,stroke:#8250df,color:#ffffff
+    classDef report fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef later fill:#57606a,stroke:#8c959f,color:#ffffff,stroke-dasharray:5 5
+    class A,B,C,D read
+    class G,K human
+    class S,O,W,R,Q,X attack
+    class U,V,E judge
+    class L,H,N report
+    class F1,F2,F3,F4 later
 ```
 
 1. **Test basis** : l'agent cherche et lit lui-même les specs, workflows, conventions et le diff.
@@ -78,12 +119,30 @@ FACILE compte cinq niveaux qui mènent peu à peu à la lecture du bilan PRO. L'
 
 L'agent répond dans la langue de l'utilisateur.
 
+## Examen
+
+Que vaut vraiment l'agent ? `exam/` contient un petit survival horror dont tous les tests passent, mais qui cache 10 bugs. L'agent doit les trouver à partir du cahier des charges.
+
+```powershell
+node exam/exam.js start "C:\temp\qa-examen"
+```
+```powershell
+node exam/exam.js score "C:\temp\qa-examen"
+```
+
+`start` copie le jeu et l'agent dans un dossier à part, sans le corrigé, et affiche le message à envoyer. `score` donne la note :
+
+- **+10** par bug trouvé, **−5** par fausse alerte ; trois comportements corrects qui ressemblent à des bugs servent de pièges ;
+- la justesse des gravités et, en mode `OUI + CORRIGE`, le nombre de bugs vraiment corrigés, contrôlé par des preuves cachées.
+
+`node exam/exam.js selfcheck` vérifie l'examen lui-même : chaque bug est réel, invisible pour les tests fournis et réparé uniquement par sa propre correction. Il faut Node.js 20 ou plus. Le corrigé est public dans `exam/key/` : un agent qui a accès au web pourrait tricher, et une note n'a de sens que s'il n'a pas regardé.
+
 ## Installation
 
 Depuis la racine de ce dépôt, sous Windows. Les fichiers déjà présents dans le projet cible ne sont pas remplacés :
 
 ```powershell
-robocopy . "C:\chemin\vers\projet" /E /XC /XN /XO /XD .git /XF README*.md CLAUDE.md LICENSE
+robocopy . "C:\chemin\vers\projet" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
 ```
 
 `robocopy` renvoie le code 1 quand la copie a réussi. Ensuite :
@@ -113,6 +172,7 @@ Au premier passage, il remplit la matrice et l'état du socle à partir du proje
 ├── .agents/agents/qa-red-team.md        Sous-agent Antigravity
 ├── .codex/agents/qa-red-team.toml       Sous-agent Codex
 ├── .claude/agents/qa-red-team.md        Sous-agent Claude Code
+├── exam/                                Jeu aux bugs cachés, corrigé, correcteur
 └── QA/
     ├── MANDAT_RED_TEAM.md               Source unique de la méthode
     ├── SOCLE_PROJET.md                  Documents attendus et règles de création
@@ -127,7 +187,7 @@ Au premier passage, il remplit la matrice et l'état du socle à partir du proje
 
 - **Source unique** : les adaptateurs renvoient au mandat au lieu de le recopier. La méthode se modifie à un seul endroit.
 - **État dans le dépôt** : la matrice et le journal sont versionnés avec le code. Une autre IA peut reprendre la campagne suivante.
-- **Markdown et configuration seulement** : rien à exécuter ni à installer, relecture possible en pull request, aucun verrouillage chez un fournisseur.
+- **Markdown et configuration seulement** pour l'agent : rien à exécuter ni à installer, relecture possible en pull request, aucun verrouillage chez un fournisseur.
 - **Séparation des rôles** : l'instance qui teste n'est pas celle qui valide, quand l'outil permet les sous-agents.
 
 ## Techniques et références
@@ -140,7 +200,7 @@ Le vocabulaire et les critères s'appuient sur l'ISTQB, ISO/IEC 25010, ISO/IEC/I
 
 - Le consent gate repose sur des instructions, pas sur un contrôle technique. Un modèle peut s'en écarter.
 - Le ré-audit n'est indépendant que si l'outil prend en charge les sous-agents. Sinon, le rapport le signale.
-- Aucune campagne complète n'a encore été menée à terme avec cette version.
+- Aucune campagne complète n'a encore été menée à terme avec cette version, et aucune note d'examen n'est publiée.
 - Avec Codex CLI 0.166, le chargement d'`AGENTS.md` et la détection du skill ont été vérifiés. Les fichiers Antigravity suivent sa documentation, mais n'y ont pas encore été exécutés.
 - L'agent ne remplace ni un playtest humain, ni une certification de plateforme.
 
