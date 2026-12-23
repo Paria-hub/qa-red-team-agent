@@ -2,12 +2,12 @@
 
 **🌍 Diese Seite lesen auf**
 
-| [🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | **🇩🇪 Deutsch** |
+| [🇬🇧 English](../../README.md) | [🇫🇷 Français](../fr/README.md) | [🇪🇸 Español](../es/README.md) | **🇩🇪 Deutsch** |
 |:-:|:-:|:-:|:-:|
 
 Adversarialer QA-Agent für Spieleprojekte, vollständig in Markdown definiert und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
 
-**Status**: v1.3, experimentell · **Abhängigkeiten**: keine · **Lizenz**: MIT
+**Status**: v1.4, experimentell · **Abhängigkeiten**: keine · **Lizenz**: MIT
 
 ## Warum
 
@@ -27,7 +27,7 @@ flowchart TB
         direction LR
         A["Änderung<br/>fertig"] --> B["Specs, Workflow,<br/>Diff lesen"] --> C["Fehlende Doku<br/>schreiben"] --> D["Risiken<br/>erfassen"]
     end
-    subgraph P2["2 · Angreifen"]
+    subgraph P2["2 · Angreifen · 1 bis 6 Agenten, du wählst"]
         direction LR
         S["Smoke<br/>+ Build"] --> O["Bestehende<br/>Features"] --> W["Neue<br/>Features"] --> R["Red-Team-<br/>Angriffe"] --> Q["Performance,<br/>Sicherheit,<br/>Barrierefreiheit"]
     end
@@ -37,7 +37,7 @@ flowchart TB
     end
     subgraph P4["4 · Erklären und lernen"]
         direction LR
-        L["Bericht PRO<br/>oder EINFACH"] --> H["Matrix und Journal aktuell<br/>fürs nächste Mal"] --> K["Du entscheidest<br/>über den Commit"]
+        L["Bericht PRO<br/>oder EINFACH"] --> H["Matrix, Journal und<br/>Bug-Gedächtnis aktuell"] --> K["Du entscheidest<br/>über den Commit"]
     end
     subgraph P5["Prüfung · misst den Agenten"]
         direction LR
@@ -45,10 +45,10 @@ flowchart TB
     end
     subgraph P6["Geplant, noch nicht gebaut"]
         direction LR
-        F1["Team aus<br/>Spezialisten"] ~~~ F2["Technische Sperre<br/>für Zustimmung"] ~~~ F3["Gedächtnis für<br/>häufige Bugs"] ~~~ F4["Roboter-<br/>Spieler"]
+        F4["Roboter-<br/>Spieler"]
     end
 
-    P1 --> G{"Menschliche<br/>Zustimmung"}
+    P1 --> G{"Menschliche Zustimmung<br/>🔒 Tests gesperrt"}
     G -->|"NEIN"| N["Notiert, nichts<br/>wird gestartet"]
     G -->|"JA oder JA + FIX"| P2
     P2 --> P3
@@ -68,7 +68,7 @@ flowchart TB
     class S,O,W,R,Q,X attack
     class U,V,E judge
     class L,H,N report
-    class F1,F2,F3,F4 later
+    class F4 later
 ```
 
 1. **Testbasis**: sucht und liest Spezifikationen, Workflows, Konventionen und den Diff.
@@ -89,6 +89,18 @@ flowchart TB
 | 🟢 **GO** | Alle P0 bestanden, kein S1 oder S2 offen, Re-Audit erledigt, betroffene Features getestet |
 | 🟠 **GO mit Vorbehalt** | Alle betroffenen P0 bestanden, kein S1 oder S2 offen; S3 oder ungetestete Punkte bleiben und sind aufgeführt |
 | 🔴 **NO-GO** | Ein S1 oder S2 offen, ein betroffener P0 fehlgeschlagen, blockiert oder ungetestet, oder alte Daten unlesbar |
+
+## Anzahl der Agenten wählen
+
+Mehr Agenten bringen mehr Blickwinkel und verbrauchen mehr Tokens. Du entscheidest, und deine Zahl wird nie überschritten.
+
+| Wahl | Agenten | Geeignet für | Ablauf |
+|---|:-:|---|---|
+| **ÖKO** | 1 | Kleine Updates, knappes Budget | Ein Agent macht alles; das Re-Audit ist nicht unabhängig |
+| **DUO** (Standard) | 2 | Die meisten Updates | Ein Tester, danach ein Richter, der die Arbeit nicht gesehen hat |
+| **TEAM** | 3 bis 6 | Vor einer Demo oder Veröffentlichung | Spezialisten, danach der Richter |
+
+Niemand liest alles erneut: Der Hauptagent liest einmal und gibt jedem Agenten eine Kurzanweisung mit höchstens 40 Zeilen.
 
 ## Zwei Berichtsstile
 
@@ -127,21 +139,24 @@ node exam/exam.js score "C:\temp\qa-exam"
 
 ## Installation
 
-Im Stammverzeichnis dieses Repositorys, unter Windows. Bereits vorhandene Dateien im Projekt werden nicht ersetzt:
+Benötigt Node.js 20 oder neuer. Im Stammverzeichnis dieses Repositorys:
 
 ```powershell
-robocopy . "C:\pfad\zum\projekt" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
+node install.js "C:\pfad\zum\projekt"
 ```
 
-`robocopy` gibt bei erfolgreicher Kopie den Code 1 zurück. Danach:
+Vorhandene Dateien werden nie ersetzt: Das Installationsprogramm listet sie auf, damit du sie von Hand zusammenführst. Danach:
 
-1. Für Claude Code die Zeile `@AGENTS.md` in die `CLAUDE.md` des Projekts einfügen.
-2. Falls `AGENTS.md`, `GEMINI.md` oder `copilot-instructions.md` schon vorhanden waren, den Inhalt von Hand übernehmen.
-3. Bei einer Weitergabe des Agenten eine Kopie von `LICENSE` beilegen.
+- **Claude Code**: Falls es schon eine `CLAUDE.md` gab, dort die Zeile `@AGENTS.md` ergänzen.
+- **Codex**: Projekt im Stammverzeichnis öffnen und die Hooks freigeben (`/hooks`), sonst bleibt die Sperre aus.
+- **Antigravity**: Dem Ordner vertrauen, sonst bleibt die Sperre aus.
+
+Bei einer Weitergabe des Agenten eine Kopie von `LICENSE` beilegen.
 
 ## Bekannte Grenzen
 
-- Die Zustimmung beruht auf Anweisungen, nicht auf einer technischen Sperre. Ein Modell kann davon abweichen.
+- Die Sperre stoppt bekannte Testbefehle, ist aber eine Leitplanke, kein Tresor.
+- Die Sperre wurde mit simulierten Ereignissen für die drei Werkzeuge getestet, noch nicht in jedem davon.
 - Das Re-Audit ist nur unabhängig, wenn das Werkzeug Subagenten unterstützt.
 - Mit dieser Version wurde noch keine vollständige Kampagne abgeschlossen und keine Prüfungsnote veröffentlicht.
 - Mit Codex CLI 0.166 wurden das Laden von `AGENTS.md` und die Erkennung des Skills geprüft. Die Antigravity-Dateien folgen der Dokumentation, wurden dort aber noch nicht ausgeführt.
@@ -149,4 +164,4 @@ robocopy . "C:\pfad\zum\projekt" /E /XC /XN /XO /XD .git exam /XF README*.md CLA
 
 ## Lizenz
 
-[MIT](LICENSE). Entwickelt von [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, mit Hilfe von Claude.
+[MIT](../../LICENSE). Entwickelt von [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, mit Hilfe von Claude.

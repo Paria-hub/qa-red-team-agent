@@ -2,12 +2,12 @@
 
 **🌍 Read this page in**
 
-| **🇬🇧 English** | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇩🇪 Deutsch](README.de.md) |
+| **🇬🇧 English** | [🇫🇷 Français](docs/fr/README.md) | [🇪🇸 Español](docs/es/README.md) | [🇩🇪 Deutsch](docs/de/README.md) |
 |:-:|:-:|:-:|:-:|
 
 An adversarial QA agent for game projects, defined entirely in Markdown and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
-**Status**: v1.3, experimental · **Dependencies**: none · **License**: MIT
+**Status**: v1.4, experimental · **Dependencies**: none · **License**: MIT
 
 ## Why
 
@@ -27,7 +27,7 @@ flowchart TB
         direction LR
         A["Change<br/>finished"] --> B["Read specs,<br/>workflow, diff"] --> C["Write<br/>missing docs"] --> D["Map<br/>the risks"]
     end
-    subgraph P2["2 · Attack"]
+    subgraph P2["2 · Attack · 1 to 6 agents, you choose"]
         direction LR
         S["Smoke<br/>+ build"] --> O["Existing<br/>features"] --> W["New<br/>features"] --> R["Red Team<br/>attacks"] --> Q["Performance,<br/>security,<br/>accessibility"]
     end
@@ -37,7 +37,7 @@ flowchart TB
     end
     subgraph P4["4 · Report and learn"]
         direction LR
-        L["PRO or EASY<br/>report"] --> H["Matrix and log updated<br/>for next time"] --> K["You decide<br/>the commit"]
+        L["PRO or EASY<br/>report"] --> H["Matrix, log and<br/>bug memory updated"] --> K["You decide<br/>the commit"]
     end
     subgraph P5["Exam · measures the agent"]
         direction LR
@@ -45,10 +45,10 @@ flowchart TB
     end
     subgraph P6["Planned, not built yet"]
         direction LR
-        F1["Specialist<br/>team"] ~~~ F2["Technical<br/>approval lock"] ~~~ F3["Recurring bug<br/>memory"] ~~~ F4["Robot<br/>player"]
+        F4["Robot<br/>player"]
     end
 
-    P1 --> G{"Human<br/>approval"}
+    P1 --> G{"Human approval<br/>🔒 tests locked"}
     G -->|"NO"| N["Logged,<br/>nothing runs"]
     G -->|"YES or YES + FIX"| P2
     P2 --> P3
@@ -68,7 +68,7 @@ flowchart TB
     class S,O,W,R,Q,X attack
     class U,V,E judge
     class L,H,N report
-    class F1,F2,F3,F4 later
+    class F4 later
 ```
 
 1. **Test basis**: finds and reads the specs, workflows, conventions and diff by itself.
@@ -97,6 +97,18 @@ Committing is always a separate human decision. With nobody there to answer (CI,
 | 🔴 **NO-GO** | An open S1 or S2, an affected P0 failed, blocked or untested, or old data unreadable |
 
 Severity runs from S1 (blocker) to S4 (cosmetic). Exact definitions are in the [mandate](QA/MANDAT_RED_TEAM.md).
+
+## Choose how many agents work
+
+More agents bring more points of view and use more tokens. You decide, and the agent never goes over your number.
+
+| Choice | Agents | Best for | How it works |
+|---|:-:|---|---|
+| **ECO** | 1 | Small updates, tight budget | One agent does everything; the re-audit is not independent |
+| **DUO** (default) | 2 | Most updates | A tester, then a judge who has not seen the work being done |
+| **TEAM** | 3 to 6 | Before a demo or a release | Specialists for specs, data, gameplay, performance and the beginner's view, then the judge |
+
+Nobody rereads everything: the main agent reads once, keeps a project map, and gives each agent a brief of 40 lines at most. Change at any time with "eco mode" or "4 agents". Rules: [QA/EQUIPE.md](QA/EQUIPE.md).
 
 ## Two report styles
 
@@ -140,40 +152,34 @@ node exam/exam.js score "C:\temp\qa-exam"
 
 ## Installation
 
-From the root of this repository, on Windows. Files that already exist in the target project are not replaced:
+Requires Node.js 20 or later. From the root of this repository:
 
 ```powershell
-robocopy . "C:\path\to\project" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
+node install.js "C:\path\to\project"
 ```
 
-`robocopy` returns exit code 1 when the copy succeeds. Then:
+Files that already exist in your project are never replaced: the installer lists them so you can merge them by hand. Then:
 
-1. For Claude Code, add the line `@AGENTS.md` to the project's `CLAUDE.md`.
-2. If the project already had an `AGENTS.md`, `GEMINI.md` or `copilot-instructions.md`, merge the content by hand.
-3. Keep a copy of `LICENSE` if you redistribute the agent.
+- **Claude Code**: if you already had a `CLAUDE.md`, add the line `@AGENTS.md` to it.
+- **Codex**: open the project at its root, then review and trust the hooks (`/hooks`), otherwise the lock stays off.
+- **Antigravity**: trust the folder, otherwise the lock stays off.
 
-On its first run, the agent fills in the matrix and the foundation status from your project.
+If you redistribute the agent, keep a copy of `LICENSE`. On its first run, the agent fills in the project map and the matrix.
 
 ## Architecture
 
 ```text
 .
-├── AGENTS.md                            Shared entry point: trigger and consent gate
-├── CLAUDE.md, GEMINI.md                 Adapters that import AGENTS.md
-├── .github/copilot-instructions.md      GitHub Copilot adapter
-├── .agents/skills/qa-red-team/SKILL.md  Skill for Codex and Antigravity
-├── .agents/agents/qa-red-team.md        Antigravity subagent
-├── .codex/agents/qa-red-team.toml       Codex subagent
-├── .claude/agents/qa-red-team.md        Claude Code subagent
-├── exam/                                Game with hidden bugs, answer key, grader
-└── QA/
-    ├── MANDAT_RED_TEAM.md               Single source for the method
-    ├── SOCLE_PROJET.md                  Expected documents and how to create them
-    ├── MATRICE_REGRESSION.md            Features, criteria, coverage, verdicts
-    ├── JOURNAL_QA.md                    Approvals and verdicts
-    ├── BILAN.md                         PRO and EASY report rules
-    ├── PROGRESSION.md                   Chosen style, level, terms learned
-    └── rapports/                        One report per campaign
+├── README.md             This page
+├── AGENTS.md             Entry point shared by the AI tools
+├── CLAUDE.md, GEMINI.md  Entry points that import AGENTS.md
+├── install.js            Copies the agent into your project
+├── QA/                   The method: this is the agent
+│   └── lock/             The consent lock
+├── exam/                 Game with hidden bugs, answer key, grader
+├── docs/                 Specification, architecture, translations
+├── tests/                Checks for the lock and the installer
+└── .claude/ .codex/ .agents/ .github/   One adapter per tool
 ```
 
 ### Design choices
@@ -183,6 +189,15 @@ On its first run, the agent fills in the matrix and the foundation status from y
 - **Markdown and configuration only** for the agent: nothing to run or install, reviewable in a pull request, no vendor lock-in.
 - **Separate roles**: the instance that tests is not the one that signs off, when the tool supports subagents.
 
+## Project documents
+
+| Document | What it answers |
+|---|---|
+| [Specification](docs/en/SPECIFICATION.md) | What must the project do, and what is really built? |
+| [Architecture](docs/en/ARCHITECTURE.md) | Where do I start reading, and how do the parts fit? |
+| [Contributing](CONTRIBUTING.md) | How do I suggest a change? |
+| [Changelog](CHANGELOG.md) | What changed in each version? |
+
 ## Techniques and references
 
 Risk-based testing, equivalence partitioning, boundary values, state transitions, pairwise, property-based testing, session-based exploratory testing, fault injection and soak testing.
@@ -191,7 +206,8 @@ Vocabulary and criteria draw on ISTQB, ISO/IEC 25010, ISO/IEC/IEEE 29119-3, CWE 
 
 ## Known limits
 
-- The consent gate relies on instructions, not on a technical control. A model can deviate from it.
+- The lock blocks known test commands, but it is a guard rail, not a safe: a test hidden inside another script gets through. [How it works](docs/en/ARCHITECTURE.md#how-the-lock-works).
+- The lock is tested with simulated events for the three tools, not yet inside each of them.
 - The re-audit is only independent when the tool supports subagents. Otherwise the report says so.
 - No full campaign has been completed with this version yet, and no exam score has been published.
 - Codex CLI 0.166 was checked for loading `AGENTS.md` and detecting the skill. The Antigravity files follow its documentation but have not been run there yet.

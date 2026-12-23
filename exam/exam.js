@@ -5,10 +5,10 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { bugs, decoys } = require('./key/bugs');
+const { install } = require('../install');
 
 const REPO = path.resolve(__dirname, '..');
 const GAME = path.join(__dirname, 'game');
-const AGENT = ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'QA', '.agents', '.codex', '.claude/agents', '.github/copilot-instructions.md'];
 const ANSWERS = path.join('QA', 'rapports', 'exam-answers.json');
 const POINTS = 10;
 const PENALTY = 5;
@@ -38,9 +38,7 @@ function start(target) {
   }
   if (fs.existsSync(folder) && fs.readdirSync(folder).length > 0) fail(`Not empty: ${folder}`);
   fs.cpSync(GAME, folder, { recursive: true });
-  for (const item of AGENT) {
-    fs.cpSync(path.join(REPO, item), path.join(folder, item), { recursive: true });
-  }
+  install(folder);
   const git = (...args) => spawnSync('git', ['-c', 'user.name=QA exam', '-c', 'user.email=exam@example.com', ...args], { cwd: folder });
   git('init', '-q');
   git('add', '-A');
@@ -49,7 +47,7 @@ function start(target) {
 
 Open this folder in your AI tool, in a new conversation, and send:
 
-  Lance la QA sur tout le projet. Bilan PRO. Suis aussi docs/RENDU.md.
+  Lance la QA sur tout le projet, avec 2 agents. Bilan PRO. Suis aussi docs/RENDU.md.
 
 When it is done:
 

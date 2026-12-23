@@ -2,12 +2,12 @@
 
 **🌍 Leer esta página en**
 
-| [🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | **🇪🇸 Español** | [🇩🇪 Deutsch](README.de.md) |
+| [🇬🇧 English](../../README.md) | [🇫🇷 Français](../fr/README.md) | **🇪🇸 Español** | [🇩🇪 Deutsch](../de/README.md) |
 |:-:|:-:|:-:|:-:|
 
 Agente de QA adversarial para proyectos de videojuegos, definido por completo en Markdown e independiente del modelo. Ejecuta la regresión, ataca las funciones nuevas y emite un veredicto de publicación con pruebas, tras la aprobación humana de cada campaña.
 
-**Estado**: v1.3, experimental · **Dependencias**: ninguna · **Licencia**: MIT
+**Estado**: v1.4, experimental · **Dependencias**: ninguna · **Licencia**: MIT
 
 ## Por qué
 
@@ -27,7 +27,7 @@ flowchart TB
         direction LR
         A["Cambio<br/>terminado"] --> B["Leer specs,<br/>flujos y diff"] --> C["Escribir los docs<br/>que faltan"] --> D["Localizar<br/>los riesgos"]
     end
-    subgraph P2["2 · Atacar"]
+    subgraph P2["2 · Atacar · de 1 a 6 agentes, tú eliges"]
         direction LR
         S["Smoke<br/>+ build"] --> O["Funciones<br/>existentes"] --> W["Funciones<br/>nuevas"] --> R["Ataques<br/>Red Team"] --> Q["Rendimiento,<br/>seguridad,<br/>accesibilidad"]
     end
@@ -37,7 +37,7 @@ flowchart TB
     end
     subgraph P4["4 · Explicar y aprender"]
         direction LR
-        L["Informe PRO<br/>o FÁCIL"] --> H["Matriz y diario al día<br/>para la próxima vez"] --> K["Tú decides<br/>el commit"]
+        L["Informe PRO<br/>o FÁCIL"] --> H["Matriz, diario y<br/>memoria de fallos al día"] --> K["Tú decides<br/>el commit"]
     end
     subgraph P5["Examen · mide al agente"]
         direction LR
@@ -45,10 +45,10 @@ flowchart TB
     end
     subgraph P6["Previsto, aún sin construir"]
         direction LR
-        F1["Equipo de<br/>especialistas"] ~~~ F2["Bloqueo técnico<br/>de la aprobación"] ~~~ F3["Memoria de fallos<br/>frecuentes"] ~~~ F4["Robot<br/>jugador"]
+        F4["Robot<br/>jugador"]
     end
 
-    P1 --> G{"Aprobación<br/>humana"}
+    P1 --> G{"Aprobación humana<br/>🔒 pruebas bloqueadas"}
     G -->|"NO"| N["Anotado, no se<br/>ejecuta nada"]
     G -->|"SÍ o SÍ + CORRIGE"| P2
     P2 --> P3
@@ -68,7 +68,7 @@ flowchart TB
     class S,O,W,R,Q,X attack
     class U,V,E judge
     class L,H,N report
-    class F1,F2,F3,F4 later
+    class F4 later
 ```
 
 1. **Base de prueba**: busca y lee especificaciones, flujos de trabajo, convenciones y el diff.
@@ -89,6 +89,18 @@ flowchart TB
 | 🟢 **GO** | Todos los P0 pasan, ningún S1 ni S2 abierto, reauditoría hecha, funciones afectadas probadas |
 | 🟠 **GO con reservas** | Todos los P0 afectados pasan, ningún S1 ni S2 abierto; quedan S3 o elementos sin probar, todos citados |
 | 🔴 **NO-GO** | Un S1 o S2 abierto, un P0 afectado fallido, bloqueado o sin probar, o datos antiguos ilegibles |
+
+## Elegir cuántos agentes trabajan
+
+Más agentes aportan más puntos de vista y gastan más tokens. Tú decides, y el agente nunca supera tu número.
+
+| Opción | Agentes | Ideal para | Funcionamiento |
+|---|:-:|---|---|
+| **ECO** | 1 | Cambios pequeños, presupuesto ajustado | Un agente lo hace todo; la reauditoría no es independiente |
+| **DÚO** (por defecto) | 2 | La mayoría de los cambios | Un probador y después un juez que no ha visto el trabajo |
+| **EQUIPO** | 3 a 6 | Antes de una demo o un lanzamiento | Especialistas y después el juez |
+
+Nadie lo relee todo: el agente principal lee una vez y da a cada agente una ficha de 40 líneas como máximo.
 
 ## Dos estilos de informe
 
@@ -127,21 +139,24 @@ node exam/exam.js score "C:\temp\qa-examen"
 
 ## Instalación
 
-Desde la raíz de este repositorio, en Windows. Los archivos que ya existen en el proyecto no se reemplazan:
+Requiere Node.js 20 o posterior. Desde la raíz de este repositorio:
 
 ```powershell
-robocopy . "C:\ruta\al\proyecto" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
+node install.js "C:\ruta\al\proyecto"
 ```
 
-`robocopy` devuelve el código 1 cuando la copia funciona. Después:
+Los archivos que ya existen nunca se reemplazan: el instalador los muestra para que los combines a mano. Después:
 
-1. En Claude Code, añade la línea `@AGENTS.md` al `CLAUDE.md` del proyecto.
-2. Si el proyecto ya tenía `AGENTS.md`, `GEMINI.md` o `copilot-instructions.md`, añade el contenido a mano.
-3. Conserva una copia de `LICENSE` si redistribuyes el agente.
+- **Claude Code**: si ya tenías un `CLAUDE.md`, añade la línea `@AGENTS.md`.
+- **Codex**: abre el proyecto en su raíz y aprueba los hooks (`/hooks`); si no, el bloqueo queda apagado.
+- **Antigravity**: marca la carpeta como de confianza; si no, el bloqueo queda apagado.
+
+Conserva una copia de `LICENSE` si redistribuyes el agente.
 
 ## Límites conocidos
 
-- La aprobación se basa en instrucciones, no en un control técnico. Un modelo puede ignorarla.
+- El bloqueo detiene las órdenes de prueba conocidas, pero es una barrera, no una caja fuerte.
+- El bloqueo se ha probado con eventos simulados para las tres herramientas, todavía no dentro de cada una.
 - La reauditoría solo es independiente si la herramienta admite subagentes.
 - Todavía no se ha completado ninguna campaña con esta versión ni se ha publicado ninguna nota del examen.
 - En Codex CLI 0.166 se comprobó la carga de `AGENTS.md` y la detección del skill. Los archivos de Antigravity siguen su documentación, pero aún no se han ejecutado allí.
@@ -149,4 +164,4 @@ robocopy . "C:\ruta\al\proyecto" /E /XC /XN /XO /XD .git exam /XF README*.md CLA
 
 ## Licencia
 
-[MIT](LICENSE). Creado por [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, con la ayuda de Claude.
+[MIT](../../LICENSE). Creado por [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, con la ayuda de Claude.

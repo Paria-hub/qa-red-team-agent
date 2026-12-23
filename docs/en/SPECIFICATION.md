@@ -1,0 +1,47 @@
+# Specification
+
+[Version française](../fr/CAHIER_DES_CHARGES.md)
+
+## The need
+
+Someone building a game with an AI cannot always tell whether an update broke something. The AI that wrote the code is badly placed to say. This project gives them a test team that asks for approval, proves what it claims and explains itself clearly.
+
+**For**: solo creators and small teams, whether they code or not.
+
+**Out of scope**: replacing human players, certifying a game for a console, replacing the project's own tests, attacking outside services.
+
+## Requirements
+
+**Priority**: M = must, S = should. **Status**: ✅ built and tested · 📝 written in the instructions, depends on the AI · ⏳ planned.
+
+| ID | Requirement | Priority | Where | Status |
+|---|---|:-:|---|:-:|
+| **ACC-01** | No test runs without the user's yes for this update | M | `AGENTS.md`, mandate §2 | 📝 |
+| **ACC-02** | A lock blocks known test commands until approval is given | M | `QA/lock/lock.js` | ✅ |
+| **ACC-03** | A yes to another question, or in another conversation, does not open the lock | M | `tests/lock.test.js` | ✅ |
+| **ACC-04** | No commit without a separate decision by the user | M | Mandate §2 | 📝 |
+| **LIR-01** | The agent finds and reads specs, workflow, conventions and changes by itself | M | Mandate §3 | 📝 |
+| **LIR-02** | It writes the foundation documents that are missing | M | `QA/SOCLE_PROJET.md` | 📝 |
+| **TST-01** | It tests existing and new features on every update | M | Mandate §5, matrix | 📝 |
+| **TST-02** | It always re-audits its own work | M | Mandate §5, phase F | 📝 |
+| **TST-03** | A PASS has proof of execution | M | Mandate §6 | 📝 |
+| **TST-04** | It looks first for mistakes already seen in the project | S | `QA/MEMOIRE_BUGS.md` | 📝 |
+| **EQU-01** | The user chooses how many agents work, from 1 to 6 | M | `QA/EQUIPE.md` | 📝 |
+| **BIL-01** | The user chooses a PRO or EASY report, with the same truth | M | `QA/BILAN.md` | 📝 |
+| **BIL-02** | The EASY report gradually teaches how to read a PRO report | S | `QA/PROGRESSION.md` | 📝 |
+| **IA-01** | One method serves every AI tool | M | `QA/`, adapters | ✅ |
+| **IA-02** | Installing never replaces an existing file | M | `install.js` | ✅ |
+| **MES-01** | An exam measures the agent on known bugs | M | `exam/` | ✅ |
+| **ROB-01** | A robot plays alone and notes where it gets stuck | S | | ⏳ |
+
+## How we know it works
+
+- `node --test tests/` checks the lock and the installer.
+- `node exam/exam.js selfcheck` checks that the exam is fair.
+- An AI's exam score measures the 📝 requirements. No score has been published yet.
+
+## Constraints
+
+- Free, with no dependency to install. The lock, the installer and the exam need Node.js 20 or later.
+- The method stays readable by someone who does not code.
+- The project itself sends no data anywhere.

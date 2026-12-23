@@ -2,12 +2,12 @@
 
 **🌍 Lire cette page en**
 
-| [🇬🇧 English](README.md) | **🇫🇷 Français** | [🇪🇸 Español](README.es.md) | [🇩🇪 Deutsch](README.de.md) |
+| [🇬🇧 English](../../README.md) | **🇫🇷 Français** | [🇪🇸 Español](../es/README.md) | [🇩🇪 Deutsch](../de/README.md) |
 |:-:|:-:|:-:|:-:|
 
 Agent de QA adversariale pour projets de jeu vidéo, défini entièrement en Markdown et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
-**Statut** : v1.3, expérimental · **Dépendances** : aucune · **Licence** : MIT
+**Statut** : v1.4, expérimental · **Dépendances** : aucune · **Licence** : MIT
 
 ## Pourquoi
 
@@ -27,7 +27,7 @@ flowchart TB
         direction LR
         A["Changement<br/>terminé"] --> B["Lire specs,<br/>workflow, diff"] --> C["Écrire les docs<br/>manquantes"] --> D["Repérer<br/>les risques"]
     end
-    subgraph P2["2 · Attaquer"]
+    subgraph P2["2 · Attaquer · 1 à 6 agents, au choix"]
         direction LR
         S["Smoke<br/>+ build"] --> O["Anciennes<br/>features"] --> W["Nouvelles<br/>features"] --> R["Attaques<br/>Red Team"] --> Q["Performance,<br/>sécurité,<br/>accessibilité"]
     end
@@ -37,7 +37,7 @@ flowchart TB
     end
     subgraph P4["4 · Expliquer et apprendre"]
         direction LR
-        L["Bilan PRO<br/>ou FACILE"] --> H["Matrice et journal à jour<br/>pour la prochaine fois"] --> K["Tu décides<br/>du commit"]
+        L["Bilan PRO<br/>ou FACILE"] --> H["Matrice, journal et<br/>mémoire des bugs à jour"] --> K["Tu décides<br/>du commit"]
     end
     subgraph P5["Examen · mesure l'agent"]
         direction LR
@@ -45,10 +45,10 @@ flowchart TB
     end
     subgraph P6["Prévu, pas encore construit"]
         direction LR
-        F1["Équipe de<br/>spécialistes"] ~~~ F2["Verrou technique<br/>de l'accord"] ~~~ F3["Mémoire des<br/>bugs fréquents"] ~~~ F4["Robot<br/>joueur"]
+        F4["Robot<br/>joueur"]
     end
 
-    P1 --> G{"Accord<br/>humain"}
+    P1 --> G{"Accord humain<br/>🔒 tests verrouillés"}
     G -->|"NON"| N["Noté, rien<br/>n'est lancé"]
     G -->|"OUI ou OUI + CORRIGE"| P2
     P2 --> P3
@@ -68,7 +68,7 @@ flowchart TB
     class S,O,W,R,Q,X attack
     class U,V,E judge
     class L,H,N report
-    class F1,F2,F3,F4 later
+    class F4 later
 ```
 
 1. **Test basis** : l'agent cherche et lit lui-même les specs, workflows, conventions et le diff.
@@ -96,7 +96,19 @@ Le commit relève toujours d'une décision humaine séparée. Sans humain pour r
 | 🟠 **GO sous réserve** | Tous les P0 touchés passent, aucun S1 ni S2 ouvert ; il reste des S3 ou des lignes non testées, toutes citées |
 | 🔴 **NO-GO** | Un S1 ou S2 ouvert, un P0 touché en échec, bloqué ou non testé, ou d'anciennes données illisibles |
 
-Gravité : S1 bloquant, S2 majeur, S3 mineur, S4 cosmétique. Les définitions exactes sont dans le [mandat](QA/MANDAT_RED_TEAM.md).
+Gravité : S1 bloquant, S2 majeur, S3 mineur, S4 cosmétique. Les définitions exactes sont dans le [mandat](../../QA/MANDAT_RED_TEAM.md).
+
+## Choisir combien d'agents travaillent
+
+Plus d'agents apportent plus de regards et utilisent plus de tokens. C'est toi qui décides, et l'agent ne dépasse jamais ton nombre.
+
+| Choix | Agents | Idéal pour | Fonctionnement |
+|---|:-:|---|---|
+| **ÉCO** | 1 | Petite mise à jour, budget serré | Un agent fait tout ; le ré-audit n'est pas indépendant |
+| **DUO** (par défaut) | 2 | La plupart des mises à jour | Un testeur, puis un juge qui n'a pas vu le travail se faire |
+| **ÉQUIPE** | 3 à 6 | Avant une démo ou une sortie | Des spécialistes (specs, données, gameplay, lenteurs, regard débutant), puis le juge |
+
+Personne ne relit tout : l'agent principal lit une fois, garde une carte du projet et donne à chaque agent une fiche de 40 lignes au plus. On change quand on veut avec « mode éco » ou « 4 agents ». Règles : [QA/EQUIPE.md](../../QA/EQUIPE.md).
 
 ## Deux styles de bilan
 
@@ -105,7 +117,7 @@ Gravité : S1 bloquant, S2 majeur, S3 mineur, S4 cosmétique. Les définitions e
 | **PRO** | Les développeurs | Verdict, anomalies avec cause et emplacement, mesures, risques |
 | **FACILE** | Ceux qui ne savent pas encore coder | Le même verdict en mots simples, quelques mots nouveaux à chaque fois, et une ligne du bilan pro traduite morceau par morceau |
 
-FACILE compte cinq niveaux qui mènent peu à peu à la lecture du bilan PRO. L'agent propose le niveau suivant, sans jamais monter seul. Les deux styles annoncent la même gravité et les mêmes manques. Les règles sont dans [QA/BILAN.md](QA/BILAN.md).
+FACILE compte cinq niveaux qui mènent peu à peu à la lecture du bilan PRO. L'agent propose le niveau suivant, sans jamais monter seul. Les deux styles annoncent la même gravité et les mêmes manques. Les règles sont dans [QA/BILAN.md](../../QA/BILAN.md).
 
 ## Outils pris en charge
 
@@ -140,17 +152,19 @@ node exam/exam.js score "C:\temp\qa-examen"
 
 ## Installation
 
-Depuis la racine de ce dépôt, sous Windows. Les fichiers déjà présents dans le projet cible ne sont pas remplacés :
+Il faut Node.js 20 ou plus. Depuis la racine de ce dépôt :
 
 ```powershell
-robocopy . "C:\chemin\vers\projet" /E /XC /XN /XO /XD .git exam /XF README*.md CLAUDE.md LICENSE
+node install.js "C:\chemin\vers\projet"
 ```
 
-`robocopy` renvoie le code 1 quand la copie a réussi. Ensuite :
+Les fichiers déjà présents dans le projet ne sont jamais remplacés : l'installateur les liste pour les fusionner à la main. Ensuite :
 
-1. Pour Claude Code, ajouter la ligne `@AGENTS.md` dans le `CLAUDE.md` du projet.
-2. Si le projet avait déjà un `AGENTS.md`, un `GEMINI.md` ou un `copilot-instructions.md`, y reporter le contenu à la main.
-3. Garder une copie de `LICENSE` en cas de redistribution de l'agent.
+- **Claude Code** : si le projet avait déjà un `CLAUDE.md`, y ajouter la ligne `@AGENTS.md`.
+- **Codex** : ouvrir le projet à sa racine, puis vérifier et approuver les hooks (`/hooks`), sinon le verrou reste éteint.
+- **Antigravity** : approuver le dossier, sinon le verrou reste éteint.
+
+En cas de redistribution de l'agent, garder une copie de `LICENSE`. Au premier passage, l'agent remplit la carte du projet et la matrice.
 
 ## Utilisation
 
@@ -166,22 +180,16 @@ Au premier passage, il remplit la matrice et l'état du socle à partir du proje
 
 ```text
 .
-├── AGENTS.md                            Point d'entrée commun : déclencheur et consent gate
-├── CLAUDE.md, GEMINI.md                 Adaptateurs qui importent AGENTS.md
-├── .github/copilot-instructions.md      Adaptateur GitHub Copilot
-├── .agents/skills/qa-red-team/SKILL.md  Skill pour Codex et Antigravity
-├── .agents/agents/qa-red-team.md        Sous-agent Antigravity
-├── .codex/agents/qa-red-team.toml       Sous-agent Codex
-├── .claude/agents/qa-red-team.md        Sous-agent Claude Code
-├── exam/                                Jeu aux bugs cachés, corrigé, correcteur
-└── QA/
-    ├── MANDAT_RED_TEAM.md               Source unique de la méthode
-    ├── SOCLE_PROJET.md                  Documents attendus et règles de création
-    ├── MATRICE_REGRESSION.md            Features, critères, couverture, verdicts
-    ├── JOURNAL_QA.md                    Accords reçus et verdicts
-    ├── BILAN.md                         Règles des bilans PRO et FACILE
-    ├── PROGRESSION.md                   Style choisi, niveau, mots appris
-    └── rapports/                        Un rapport par campagne
+├── README.md             La page d'accueil, en anglais
+├── AGENTS.md             Porte d'entrée commune aux IA
+├── CLAUDE.md, GEMINI.md  Portes d'entrée qui importent AGENTS.md
+├── install.js            Copie l'agent dans ton projet
+├── QA/                   La méthode : c'est ça, l'agent
+│   └── lock/             Le verrou de l'accord
+├── exam/                 Jeu aux bugs cachés, corrigé, correcteur
+├── docs/                 Cahier des charges, architecture, traductions
+├── tests/                Vérifications du verrou et de l'installateur
+└── .claude/ .codex/ .agents/ .github/   Un adaptateur par outil
 ```
 
 ### Choix de conception
@@ -191,6 +199,15 @@ Au premier passage, il remplit la matrice et l'état du socle à partir du proje
 - **Markdown et configuration seulement** pour l'agent : rien à exécuter ni à installer, relecture possible en pull request, aucun verrouillage chez un fournisseur.
 - **Séparation des rôles** : l'instance qui teste n'est pas celle qui valide, quand l'outil permet les sous-agents.
 
+## Documents du projet
+
+| Document | La question à laquelle il répond |
+|---|---|
+| [Cahier des charges](CAHIER_DES_CHARGES.md) | Que doit faire le projet, et qu'est-ce qui est vraiment construit ? |
+| [Lire le projet](ARCHITECTURE.md) | Par où commencer, et comment les parties s'assemblent ? |
+| [Contribuer](../../CONTRIBUTING.md) | Comment proposer un changement ? (en anglais) |
+| [Historique](../../CHANGELOG.md) | Qu'est-ce qui a changé à chaque version ? (en anglais) |
+
 ## Techniques et références
 
 Risk-based testing, partitions d'équivalence, valeurs limites, transitions d'états, pairwise, property-based testing, tests exploratoires par charte (SBTM), injection de fautes et soak testing.
@@ -199,7 +216,8 @@ Le vocabulaire et les critères s'appuient sur l'ISTQB, ISO/IEC 25010, ISO/IEC/I
 
 ## Limites connues
 
-- Le consent gate repose sur des instructions, pas sur un contrôle technique. Un modèle peut s'en écarter.
+- Le verrou bloque les commandes de test connues, mais c'est une barrière, pas un coffre-fort : un test caché dans un autre script passe. [Comment il marche](ARCHITECTURE.md#comment-marche-le-verrou).
+- Le verrou est testé avec des événements simulés pour les trois outils, pas encore dans chacun d'eux.
 - Le ré-audit n'est indépendant que si l'outil prend en charge les sous-agents. Sinon, le rapport le signale.
 - Aucune campagne complète n'a encore été menée à terme avec cette version, et aucune note d'examen n'est publiée.
 - Avec Codex CLI 0.166, le chargement d'`AGENTS.md` et la détection du skill ont été vérifiés. Les fichiers Antigravity suivent sa documentation, mais n'y ont pas encore été exécutés.
@@ -207,4 +225,4 @@ Le vocabulaire et les critères s'appuient sur l'ISTQB, ISO/IEC 25010, ISO/IEC/I
 
 ## Licence
 
-[MIT](LICENSE). Créé par [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, avec l'aide de Claude.
+[MIT](../../LICENSE). Créé par [Paria-hub](https://github.com/Paria-hub), Dead Stump Studio, avec l'aide de Claude.

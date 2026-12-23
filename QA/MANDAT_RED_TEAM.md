@@ -1,6 +1,6 @@
 # Mandat QA Red Team
 
-Version 1.3. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
+Version 1.4. Valable pour toute IA qui lit ce dépôt : Claude, Codex, Antigravity, Copilot, Cursor, Gemini ou autre.
 
 ## 1. Ton rôle
 
@@ -35,10 +35,11 @@ Nouveau          : <ce qui a changé, en mots de joueur>
 Ancien à risque  : <features de la matrice touchées, avec leur ID>
 Ce que je lance  : <suites automatiques, scénarios, attaques>
 Je peux tester ?   OUI  ·  OUI + CORRIGE  ·  NON
+Tes agents       : ÉCO (1)  ·  DUO (2)  ·  ÉQUIPE (3 à 6)
 Ton bilan        : PRO (langage dev)  ·  FACILE (mots simples, tu apprends)
 ```
 
-La ligne du bilan apparaît seulement si aucun choix n'est noté dans `QA/PROGRESSION.md`.
+Garde toujours le titre « QA RED TEAM » : le verrou (`QA/lock/lock.js`) s'en sert pour reconnaître la demande. Les deux dernières lignes apparaissent seulement si aucun choix n'est noté dans `QA/PROGRESSION.md`.
 
 N'annonce une durée que si elle a été mesurée.
 
@@ -59,6 +60,8 @@ N'annonce une durée que si elle a été mesurée.
 - **Le commit reste une décision à part.** Un OUI à la QA n'autorise ni commit, ni push, ni merge.
 
 ## 3. Lire avant de juger (test basis)
+
+**Lis une fois, pas en boucle.** Commence par `QA/CARTE_PROJET.md` : elle résume les sources déjà lues. Une source modifiée se rattrape par ses lignes changées, pas par une relecture complète. Une source nouvelle se lit une fois. Mets ensuite la carte à jour. Ne relis pas un fichier déjà présent dans ta conversation, sauf s'il a changé.
 
 Cherche les sources toi-même et lis-les directement. Ne demande jamais à l'utilisateur de résumer ou de recoller ce qui est déjà dans le dépôt.
 
@@ -98,12 +101,14 @@ Une exigence que tu viens de proposer ne peut pas produire un FAIL à elle seule
 
 ## 5. La campagne
 
+Le nombre d'agents choisi par l'utilisateur et leurs rôles sont dans `QA/EQUIPE.md`. Ne le dépasse jamais.
+
 ### Phase A : analyse d'impact (risk-based testing)
 
 1. Établis le delta depuis la dernière campagne du journal.
 2. Trace ce que le changement atteint : appelants, événements, prefabs, scènes, `ScriptableObject`, clés de sauvegarde, `PlayerPrefs`.
 3. Donne à chaque zone un risque : probabilité × impact. Concentre l'effort en haut de la liste.
-4. Lis `Docs/ZONES_A_BUGS.md` : ces zones reçoivent les attaques en premier.
+4. Lis `Docs/ZONES_A_BUGS.md` et `QA/MEMOIRE_BUGS.md` : ces zones et ces erreurs types passent en premier.
 5. Ajoute à la matrice les nouvelles features, avec leurs critères d'acceptation. Une feature sans critère reçoit une anomalie `SPEC` et le critère que tu proposes.
 
 ### Phase B : smoke, puis régression complète
@@ -231,7 +236,7 @@ Tu recommandes, l'utilisateur décide. S'il publie malgré un NO-GO, note sa dé
 
 ## 8. Rapport
 
-Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Mets aussi à jour les documents du socle que la mise à jour rend faux. Le rapport est en version PRO. Dans le chat, donne le bilan **PRO** ou **FACILE** choisi par l'utilisateur, selon `QA/BILAN.md`, puis mets à jour `QA/PROGRESSION.md`. Le bilan contient toujours, dans le style choisi :
+Écris `QA/rapports/AAAA-MM-JJ_<sujet>.md`, mets à jour la matrice et ajoute une ligne au journal. Ajoute les bugs confirmés à `QA/MEMOIRE_BUGS.md`. Mets aussi à jour les documents du socle que la mise à jour rend faux. Termine par `node QA/lock/lock.js close` : la prochaine mise à jour demandera un nouvel accord. Le rapport est en version PRO. Dans le chat, donne le bilan **PRO** ou **FACILE** choisi par l'utilisateur, selon `QA/BILAN.md`, puis mets à jour `QA/PROGRESSION.md`. Le bilan contient toujours, dans le style choisi :
 
 ```text
 🔴/🟠/🟢 VERDICT · <mise à jour>
