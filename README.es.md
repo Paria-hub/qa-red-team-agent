@@ -1,6 +1,9 @@
 # QA Red Team Agent
 
-[English](README.md) · [Français](README.fr.md) · **Español** · [Deutsch](README.de.md)
+**🌍 Leer esta página en**
+
+| [🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | **🇪🇸 Español** | [🇩🇪 Deutsch](README.de.md) |
+|:-:|:-:|:-:|:-:|
 
 Agente de QA adversarial para proyectos de videojuegos, definido por completo en Markdown e independiente del modelo. Ejecuta la regresión, ataca las funciones nuevas y emite un veredicto de publicación con pruebas, tras la aprobación humana de cada campaña.
 
@@ -34,9 +37,9 @@ flowchart TB
     end
     subgraph P4["4 · Explicar y aprender"]
         direction LR
-        L["Informe PRO<br/>o FÁCIL"] --> H["Matriz y diario<br/>actualizados"] --> K["Tú decides<br/>el commit"]
+        L["Informe PRO<br/>o FÁCIL"] --> H["Matriz y diario al día<br/>para la próxima vez"] --> K["Tú decides<br/>el commit"]
     end
-    subgraph P5["Examen"]
+    subgraph P5["Examen · mide al agente"]
         direction LR
         E["10 fallos ocultos<br/>nota sobre 100"]
     end
@@ -49,11 +52,9 @@ flowchart TB
     G -->|"NO"| N["Anotado, no se<br/>ejecuta nada"]
     G -->|"SÍ o SÍ + CORRIGE"| P2
     P2 --> P3
-    P3 -->|"SÍ + CORRIGE"| X["Corregir el fallo<br/>y añadir su prueba"]
-    X -->|"nueva prueba, 3 vueltas máximo"| P2
+    P3 <-->|"SÍ + CORRIGE"| X["Corregir el fallo<br/>y añadir su prueba<br/>y probar de nuevo,<br/>3 vueltas máximo"]
     P3 --> P4
-    P4 -.->|"punto de partida de la próxima vez"| P1
-    P5 -.->|"mide al agente"| P3
+    P4 ~~~ P5
     P5 ~~~ P6
 
     classDef read fill:#1f6feb,stroke:#1f6feb,color:#ffffff

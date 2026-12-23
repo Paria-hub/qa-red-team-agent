@@ -1,6 +1,9 @@
 # QA Red Team Agent
 
-**English** · [Français](README.fr.md) · [Español](README.es.md) · [Deutsch](README.de.md)
+**🌍 Read this page in**
+
+| **🇬🇧 English** | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇩🇪 Deutsch](README.de.md) |
+|:-:|:-:|:-:|:-:|
 
 An adversarial QA agent for game projects, defined entirely in Markdown and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
@@ -34,9 +37,9 @@ flowchart TB
     end
     subgraph P4["4 · Report and learn"]
         direction LR
-        L["PRO or EASY<br/>report"] --> H["Matrix and log<br/>updated"] --> K["You decide<br/>the commit"]
+        L["PRO or EASY<br/>report"] --> H["Matrix and log updated<br/>for next time"] --> K["You decide<br/>the commit"]
     end
-    subgraph P5["Exam"]
+    subgraph P5["Exam · measures the agent"]
         direction LR
         E["10 hidden bugs<br/>score out of 100"]
     end
@@ -49,11 +52,9 @@ flowchart TB
     G -->|"NO"| N["Logged,<br/>nothing runs"]
     G -->|"YES or YES + FIX"| P2
     P2 --> P3
-    P3 -->|"YES + FIX"| X["Fix the bug<br/>and add its test"]
-    X -->|"test again, 3 rounds max"| P2
+    P3 <-->|"YES + FIX"| X["Fix the bug<br/>and add its test<br/>then test again,<br/>3 rounds max"]
     P3 --> P4
-    P4 -.->|"next update starts here"| P1
-    P5 -.->|"measures the agent"| P3
+    P4 ~~~ P5
     P5 ~~~ P6
 
     classDef read fill:#1f6feb,stroke:#1f6feb,color:#ffffff
