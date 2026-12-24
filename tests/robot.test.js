@@ -15,7 +15,7 @@ const ROBOT = path.join(__dirname, '..', 'QA', 'robot', 'robot.js');
 
 test('it finds real bugs by playing, each with a way to see it again', async () => {
   const adapter = cabane('broken', []);
-  const { found } = await campaign(adapter, { games: 120, seconds: 25 });
+  const { found } = await campaign(adapter, { games: 120, seconds: 300 });
   assert.ok(found.length >= 8, `${found.length} found`);
   for (const { problem, seed, inputs } of found) {
     assert.ok(inputs.length <= 70, `${problem}: ${inputs.length} inputs`);
@@ -24,14 +24,14 @@ test('it finds real bugs by playing, each with a way to see it again', async () 
 });
 
 test('it reports nothing on the repaired game, and can finish it', async () => {
-  const { found, finished, places } = await campaign(cabane('repaired', bugs), { games: 80, seconds: 20 });
+  const { found, finished, places } = await campaign(cabane('repaired', bugs), { games: 80, seconds: 300 });
   assert.deepEqual(found.map((f) => f.problem), []);
   assert.ok(Object.keys(finished).length > 0, 'no game was finished');
   assert.ok(places.some((place) => place.startsWith('cellar')));
 });
 
 test('the same seed plays the same game', async () => {
-  const run = async () => (await campaign(cabane('same', []), { games: 8, seconds: 20 })).found;
+  const run = async () => (await campaign(cabane('same', []), { games: 8, seconds: 300 })).found;
   assert.deepEqual(await run(), await run());
 });
 

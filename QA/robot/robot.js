@@ -18,6 +18,8 @@ const FRAMES = [1 / 240, 1 / 60, 1 / 30, 1 / 10, 1];
 let pulse = () => {};
 const FREEZE = Number(process.env.QA_ROBOT_FREEZE) || 5000;
 const WAIT = 'Attendre';
+/** How many inputs may be played to shorten one path. */
+const EFFORT = 600000;
 
 /** Small seeded random generator (mulberry32). */
 function dice(seed) {
@@ -128,21 +130,27 @@ async function leadsTo(adapter, seed, inputs, problem) {
 }
 
 /** Removes every input that is not needed (delta debugging), then turns the others into waiting when it changes nothing. */
-async function shorten(adapter, seed, inputs, problem, seconds = 3) {
-  const end = Date.now() + seconds * 1000;
-  const works = (candidate) => leadsTo(adapter, seed, candidate, problem);
+async function shorten(adapter, seed, inputs, problem, end) {
+  // Counted in inputs, not in seconds: a slow computer must find the same path as a fast one.
+  // `end` only protects from a game that is really slow.
+  let left = EFFORT;
+  const goOn = () => left > 0 && Date.now() < end;
+  const works = (candidate) => {
+    left -= candidate.length + 1;
+    return leadsTo(adapter, seed, candidate, problem);
+  };
   const cut = async (list) => {
     let best = list;
     for (let size = Math.ceil(best.length / 2); size >= 1;) {
       let removed = false;
-      for (let from = 0; from < best.length && Date.now() < end;) {
+      for (let from = 0; from < best.length && goOn();) {
         const shorter = [...best.slice(0, from), ...best.slice(from + size)];
         if (await works(shorter)) {
           best = shorter;
           removed = true;
         } else from += size > 3 ? size : 1;
       }
-      if (Date.now() >= end) break;
+      if (!goOn()) break;
       if (size > 1) size = Math.floor(size / 2);
       else if (!removed) break;
     }
@@ -152,7 +160,7 @@ async function shorten(adapter, seed, inputs, problem, seconds = 3) {
   /** Cuts until nothing more goes away: removing one input can free another. */
   const cutAll = async (list) => {
     let best = list;
-    for (let before = Infinity; best.length < before && Date.now() < end;) {
+    for (let before = Infinity; best.length < before && goOn();) {
       before = best.length;
       best = await cut(best);
     }
@@ -160,18 +168,19 @@ async function shorten(adapter, seed, inputs, problem, seconds = 3) {
   };
 
   const wait = inputsOf(adapter).indexOf(WAIT);
-  let best = await cutAll(inputs);
-  for (let i = 0; i < best.length && Date.now() < end; i += 1) {
+  // A long game: perhaps only the time matters. Try waiting n seconds and m tenths.
+  let start = inputs;
+  for (let tenths = 0; inputs.length > 100 && start === inputs && tenths < 1200 && goOn(); tenths += 1) {
+    const only = [...new Array(Math.floor(tenths / 10)).fill([wait, 4]), ...new Array(tenths % 10).fill([wait, 3])];
+    if (only.length < inputs.length && await works(only)) start = only;
+  }
+  let best = await cutAll(start);
+  for (let i = 0; i < best.length && goOn(); i += 1) {
     if (best[i][0] === wait) continue;
     const quieter = best.with(i, [wait, best[i][1]]);
     if (await works(quieter)) best = quieter;
   }
   best = await cutAll(best);
-  // Still long: perhaps only the time matters. Try waiting n seconds and m tenths.
-  for (let tenths = 0; best.length > 25 && tenths < 1200 && Date.now() < end; tenths += 1) {
-    const only = [...new Array(Math.floor(tenths / 10)).fill([wait, 4]), ...new Array(tenths % 10).fill([wait, 3])];
-    if (only.length < best.length && await works(only)) best = only;
-  }
   return best;
 }
 
@@ -212,7 +221,7 @@ async function campaign(adapter, { games = 200, steps = 1500, seconds = 40, seed
     if (game.finished) finished[profile] = (finished[profile] ?? 0) + 1;
     if (!game.problem) continue;
     known.add(game.problem);
-    const inputs = await shorten(adapter, gameSeed, game.inputs, game.problem);
+    const inputs = await shorten(adapter, gameSeed, game.inputs, game.problem, end);
     // A problem that does not come back is said, not hidden.
     const again = await leadsTo(adapter, gameSeed, inputs, game.problem);
     found.push({ problem: game.problem, profile, seed: gameSeed, inputs, again });
