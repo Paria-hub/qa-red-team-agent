@@ -36,11 +36,13 @@ Someone building a game with an AI cannot always tell whether an update broke so
 | **IA-01** | One method serves every AI tool | M | `QA/`, adapters | ✅ |
 | **IA-02** | Installing never replaces an existing file | M | `install.js` | ✅ |
 | **MES-01** | An exam measures the agent on known bugs | M | `exam/` | ✅ |
-| **ROB-01** | A robot plays alone and notes where it gets stuck | S | | ⏳ |
+| **ROB-01** | A robot plays alone with the real inputs and gives the path to each problem | S | `QA/robot/` | ✅ |
+| **ROB-02** | The robot reports nothing on a healthy version of the exam game | M | `tests/robot.test.js` | ✅ |
+| **ROB-03** | The robot plays a Unity game | S | `QA/robot/README.md` | ⏳ |
 
 ## How we know it works
 
-- `node --test tests/` checks the lock and the installer.
+- `node --test tests/` checks the lock, the installer, the size of the instructions and the robot.
 - `node exam/exam.js selfcheck` checks that the exam is fair.
 - An AI's exam score measures the 📝 requirements. No score has been published yet.
 

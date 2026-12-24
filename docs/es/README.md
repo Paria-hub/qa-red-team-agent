@@ -5,7 +5,7 @@
 | [🇬🇧 English](../../README.md) | [🇫🇷 Français](../fr/README.md) | **🇪🇸 Español** | [🇩🇪 Deutsch](../de/README.md) |
 |:-:|:-:|:-:|:-:|
 
-Agente de QA adversarial para proyectos de videojuegos, escrito en Markdown, con un pequeño bloqueo en JavaScript, e independiente del modelo. Ejecuta la regresión, ataca las funciones nuevas y emite un veredicto de publicación con pruebas, tras la aprobación humana de cada campaña.
+Agente de QA adversarial para proyectos de videojuegos, escrito en Markdown, con un pequeño bloqueo y un robot jugador en JavaScript, e independiente del modelo. Ejecuta la regresión, ataca las funciones nuevas y emite un veredicto de publicación con pruebas, tras la aprobación humana de cada campaña.
 
 **Estado**: PRE ALPHA TEST · **Dependencias**: ninguna · **Licencia**: MIT
 
@@ -29,7 +29,7 @@ flowchart TB
     end
     subgraph P2["2 · Atacar · de 1 a 6 agentes, tú eliges"]
         direction LR
-        S["Smoke<br/>+ build"] --> O["Funciones<br/>existentes"] --> W["Funciones<br/>nuevas"] --> R["Ataques<br/>Red Team"] --> Q["Rendimiento,<br/>seguridad,<br/>accesibilidad"]
+        S["Smoke<br/>+ build"] --> O["Funciones<br/>existentes"] --> W["Funciones<br/>nuevas"] --> R["Ataques Red Team<br/>+ robot jugador"] --> Q["Rendimiento,<br/>seguridad,<br/>accesibilidad"]
     end
     subgraph P3["3 · Juzgar"]
         direction LR
@@ -45,7 +45,7 @@ flowchart TB
     end
     subgraph P6["Previsto, aún sin construir"]
         direction LR
-        F4["Robot<br/>jugador"]
+        F4["Robot jugador<br/>para Unity"]
     end
 
     P1 --> G{"Aprobación humana<br/>🔒 pruebas bloqueadas"}
@@ -127,6 +127,12 @@ FÁCIL tiene cinco niveles que llevan poco a poco a leer el informe PRO. Ambos e
 | **Cursor** | `AGENTS.md` | | | «Run QA» |
 
 El método está escrito en francés. El agente responde en tu idioma.
+
+## Robot jugador
+
+El robot juega cientos de partidas con las teclas reales, como cuatro tipos de jugadores: con prisa, perdido, torpe y curioso. Cuando algo se rompe, guarda el camino más corto y un código para repetirlo.
+
+En el juego del examen encuentra 8 de los 10 fallos en pocos segundos y no señala nada en la versión reparada. Cada juego necesita un pequeño adaptador. El de Unity está diseñado, pero aún no construido.
 
 ## Examen
 

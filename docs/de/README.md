@@ -5,7 +5,7 @@
 | [🇬🇧 English](../../README.md) | [🇫🇷 Français](../fr/README.md) | [🇪🇸 Español](../es/README.md) | **🇩🇪 Deutsch** |
 |:-:|:-:|:-:|:-:|
 
-Adversarialer QA-Agent für Spieleprojekte, in Markdown geschrieben, mit einer kleinen Sperre in JavaScript, und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
+Adversarialer QA-Agent für Spieleprojekte, in Markdown geschrieben, mit einer kleinen Sperre und einem Roboter-Spieler in JavaScript, und modellunabhängig. Er führt die Regression aus, greift neue Features an und liefert ein belegtes Release-Urteil. Vor jeder Kampagne muss ein Mensch zustimmen.
 
 **Status**: PRE ALPHA TEST · **Abhängigkeiten**: keine · **Lizenz**: MIT
 
@@ -29,7 +29,7 @@ flowchart TB
     end
     subgraph P2["2 · Angreifen · 1 bis 6 Agenten, du wählst"]
         direction LR
-        S["Smoke<br/>+ Build"] --> O["Bestehende<br/>Features"] --> W["Neue<br/>Features"] --> R["Red-Team-<br/>Angriffe"] --> Q["Performance,<br/>Sicherheit,<br/>Barrierefreiheit"]
+        S["Smoke<br/>+ Build"] --> O["Bestehende<br/>Features"] --> W["Neue<br/>Features"] --> R["Red-Team-Angriffe<br/>+ Roboter-Spieler"] --> Q["Performance,<br/>Sicherheit,<br/>Barrierefreiheit"]
     end
     subgraph P3["3 · Urteilen"]
         direction LR
@@ -45,7 +45,7 @@ flowchart TB
     end
     subgraph P6["Geplant, noch nicht gebaut"]
         direction LR
-        F4["Roboter-<br/>Spieler"]
+        F4["Roboter-Spieler<br/>für Unity"]
     end
 
     P1 --> G{"Menschliche Zustimmung<br/>🔒 Tests gesperrt"}
@@ -127,6 +127,12 @@ EINFACH führt in fünf Stufen nach und nach zum Lesen des PRO-Berichts. Beide S
 | **Cursor** | `AGENTS.md` | | | „Run QA“ |
 
 Die Methode ist auf Französisch geschrieben. Der Agent antwortet in deiner Sprache.
+
+## Roboter-Spieler
+
+Der Roboter spielt Hunderte Partien mit den echten Tasten, wie vier Arten von Spielern: eilig, verirrt, ungeschickt und neugierig. Geht etwas kaputt, behält er den kürzesten Weg und einen Code zum Wiederholen.
+
+Im Prüfungsspiel findet er 8 der 10 Bugs in wenigen Sekunden und meldet in der reparierten Version nichts. Jedes Spiel braucht einen kleinen Adapter. Der für Unity ist entworfen, aber noch nicht gebaut.
 
 ## Prüfung
 

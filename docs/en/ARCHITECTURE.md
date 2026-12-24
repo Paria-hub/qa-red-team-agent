@@ -9,7 +9,7 @@
 | Understand the idea | The [README](../../README.md) |
 | Know what the project must do | The [specification](SPECIFICATION.md) |
 | See the instructions the AI receives | [AGENTS.md](../../AGENTS.md), then the [mandate](../../QA/MANDAT_RED_TEAM.md) (both in French) |
-| Read code | [lock.js](../../QA/lock/lock.js), then [exam.js](../../exam/exam.js) |
+| Read code | [lock.js](../../QA/lock/lock.js), [robot.js](../../QA/robot/robot.js), then [exam.js](../../exam/exam.js) |
 | Suggest a change | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
 
 ## The four parts
@@ -25,7 +25,7 @@ flowchart LR
 
 1. **Entry points**: each AI tool looks for its instructions in a different place. These small files all lead to the same method.
 2. **Method** (`QA/`): text, not code. Edit it to change how the agent behaves.
-3. **Lock** (`QA/lock/`): the only program installed in a user's project.
+3. **Lock** (`QA/lock/`) and **robot player** (`QA/robot/`): the only two programs installed in a user's project.
 4. **Exam** (`exam/`): stays in this repository. `game/` is the trapped game, `key/` the answer key.
 
 ## The QA folder

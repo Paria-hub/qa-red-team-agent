@@ -38,16 +38,20 @@ const bugs = [
     },
   },
   {
-    id: 'EX-02', file: 'src/save.js', functions: ['migrate', 'readSave'], severity: 'S1', spec: 'SAV-02',
-    symptom: 'A version 1 save gives a lantern without a valid battery.',
+    id: 'EX-02', file: 'src/save.js', functions: ['migrate', 'readSave'], severity: 'S2', spec: 'SAV-02',
+    symptom: 'With a version 1 save, the lantern can never be switched on.',
     find: 'battery: data.battery', replace: 'battery: 100',
     proof(load) {
       const { readSave } = load('save');
       const file = tmp();
       fs.writeFileSync(file, JSON.stringify({ version: 1, time: 5, story: { step: 2, fired: [] }, inventory: [], doors: {} }));
       const { state } = readSave(fs, file);
-      assert.equal(state.lantern.battery, 100);
-      assert.equal(state.lantern.on, false);
+      const game = new (load('game').Game)();
+      game.restore(state);
+      assert.equal(game.lantern.on, false);
+      assert.equal(game.lantern.battery, 100);
+      game.lantern.toggle();
+      assert.equal(game.lantern.on, true);
     },
   },
   {

@@ -51,6 +51,7 @@ const TESTS = [
   /^(?:(?:npx|pnpx|bunx|yarn|pnpm exec|npm exec)(?: -\S+)* )?(?:jest|vitest|mocha|ava|playwright test|cypress run)(?: |$)/,
   /^node .*--test(?:[ =-]|$)/,
   /^node (?:-\S+ )*\S*(?:\btests?[\\/]|\.(?:test|spec)\.)/,
+  /^node \S*robot[\\/]robot\.js/,
   /^(?:python|python3|py)(?: -\S+)*? -m (?:pytest|unittest)\b/,
   /^(?:python|python3|py) (?:-\S+ )*\S*test_\w+\.py/,
   /^(?:pytest|tox|nox|ctest|phpunit|rspec)(?: |$)/,

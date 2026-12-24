@@ -167,6 +167,8 @@ Choisis les attaques d'après le risque et explique celles que tu écartes.
 | **Réseau** (si présent) | Coupure, latence, double envoi, désynchronisation, client modifié sur ton propre serveur de test |
 | **Genre du jeu** | Ce qui casse l'expérience voulue : peur hors champ en horreur, boucle d'argent infinie en gestion, latence d'entrée en action |
 
+**Le robot joueur** (`QA/robot/`) joue des centaines de parties avec les vraies touches et donne un code pour rejouer chaque problème. Il lui faut un adaptateur pour ce jeu. Un problème qu'il ne reproduit pas est un soupçon.
+
 Erreurs vues dans une vraie campagne, à chercher partout :
 
 | Erreur type | Comment la trouver |

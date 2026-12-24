@@ -36,11 +36,13 @@ Quelqu'un qui crée un jeu avec une IA ne sait pas toujours si une mise à jour 
 | **IA-01** | La méthode est unique et sert à toutes les IA | M | `QA/`, adaptateurs | ✅ |
 | **IA-02** | L'installation ne remplace jamais un fichier existant | M | `install.js` | ✅ |
 | **MES-01** | Un examen mesure l'agent sur des bugs connus | M | `exam/` | ✅ |
-| **ROB-01** | Un robot joue seul et note où il reste bloqué | S | | ⏳ |
+| **ROB-01** | Un robot joue seul avec les vraies touches et donne le chemin de chaque problème | S | `QA/robot/` | ✅ |
+| **ROB-02** | Le robot ne signale rien sur une version saine de La Cabane | M | `tests/robot.test.js` | ✅ |
+| **ROB-03** | Le robot joue à un jeu Unity | S | `QA/robot/README.md` | ⏳ |
 
 ## Comment on sait que ça marche
 
-- `node --test tests/` vérifie le verrou et l'installation.
+- `node --test tests/` vérifie le verrou, l'installation, la taille des consignes et le robot.
 - `node exam/exam.js selfcheck` vérifie que l'examen est juste.
 - La note d'une IA à l'examen mesure les exigences 📝. Aucune note n'est encore publiée.
 

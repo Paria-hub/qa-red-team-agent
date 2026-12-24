@@ -5,7 +5,7 @@
 | **🇬🇧 English** | [🇫🇷 Français](docs/fr/README.md) | [🇪🇸 Español](docs/es/README.md) | [🇩🇪 Deutsch](docs/de/README.md) |
 |:-:|:-:|:-:|:-:|
 
-An adversarial QA agent for game projects, written in plain Markdown, with a small consent lock in JavaScript, and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
+An adversarial QA agent for game projects, written in plain Markdown, with a small consent lock and a robot player in JavaScript, and model-agnostic. It runs the regression suite, attacks new features and returns an evidence-based release verdict, with human approval before every campaign.
 
 **Status**: PRE ALPHA TEST · **Dependencies**: none · **License**: MIT
 
@@ -29,7 +29,7 @@ flowchart TB
     end
     subgraph P2["2 · Attack · 1 to 6 agents, you choose"]
         direction LR
-        S["Smoke<br/>+ build"] --> O["Existing<br/>features"] --> W["New<br/>features"] --> R["Red Team<br/>attacks"] --> Q["Performance,<br/>security,<br/>accessibility"]
+        S["Smoke<br/>+ build"] --> O["Existing<br/>features"] --> W["New<br/>features"] --> R["Red Team attacks<br/>+ robot player"] --> Q["Performance,<br/>security,<br/>accessibility"]
     end
     subgraph P3["3 · Judge"]
         direction LR
@@ -45,7 +45,7 @@ flowchart TB
     end
     subgraph P6["Planned, not built yet"]
         direction LR
-        F4["Robot<br/>player"]
+        F4["Robot player<br/>for Unity"]
     end
 
     P1 --> G{"Human approval<br/>🔒 tests locked"}
@@ -145,6 +145,19 @@ EASY has five levels that lead gradually to reading the PRO report. The agent su
 
 The method itself is written in French. The agent answers in your language.
 
+## Robot player
+
+Tests check what someone thought of. The robot plays instead: hundreds of games with the real keys, as four kinds of players (rushed, lost, clumsy, curious). When something breaks, it keeps the shortest path and a code to replay it.
+
+```text
+❌ A power cut while saving destroys the previous save
+   Clumsy player, 2 keys: F5 → Power cut
+```
+
+*(translated: the robot writes in French)*
+
+On the exam game it finds 8 of the 10 bugs in a few seconds, and reports nothing on the repaired version. Each game needs a small adapter that says which keys exist and which rules must hold. The one for Unity is designed, not built yet. [How to connect a game](QA/robot/README.md) (in French).
+
 ## Exam
 
 How good is the agent, really? `exam/` holds a small survival horror game whose own tests all pass, yet it hides 10 bugs. The agent has to find them from the specification.
@@ -188,7 +201,8 @@ If you redistribute the agent, keep a copy of `LICENSE`. On its first run, the a
 ├── CLAUDE.md, GEMINI.md  Entry points that import AGENTS.md
 ├── install.js            Copies the agent into your project
 ├── QA/                   The method: this is the agent
-│   └── lock/             The consent lock
+│   ├── lock/             The consent lock
+│   └── robot/            The robot player
 ├── exam/                 Game with hidden bugs, answer key, grader
 ├── docs/                 Specification, architecture, translations
 ├── tests/                Checks for the lock and the installer

@@ -104,25 +104,27 @@ function score(target) {
   console.log(`Visible tests  ${visibleTests(folder) ? 'pass' : 'FAIL'}`);
 }
 
+/** Copies the game with some of its bugs repaired. */
+function copyGame(folder, fixes, problems = []) {
+  fs.cpSync(GAME, folder, { recursive: true });
+  for (const bug of fixes) {
+    const file = path.join(folder, bug.file);
+    let text = fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+    for (const [from, to] of [[bug.find, bug.replace], [bug.find2, bug.replace2]]) {
+      if (!from) continue;
+      if (text.split(from).length !== 2) problems.push(`${bug.id}: the code to fix was not found once`);
+      text = text.replace(from, () => to);
+    }
+    fs.writeFileSync(file, text);
+  }
+  return folder;
+}
+
 /** Proves the exam itself: every bug is real, hidden from the visible tests, and fixable alone. */
 function selfcheck() {
   const problems = [];
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-exam-check-'));
-  const copy = (name, fixes) => {
-    const folder = path.join(work, name);
-    fs.cpSync(GAME, folder, { recursive: true });
-    for (const bug of fixes) {
-      const file = path.join(folder, bug.file);
-      let text = fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
-      for (const [from, to] of [[bug.find, bug.replace], [bug.find2, bug.replace2]]) {
-        if (!from) continue;
-        if (text.split(from).length !== 2) problems.push(`${bug.id}: the code to fix was not found once`);
-        text = text.replace(from, () => to);
-      }
-      fs.writeFileSync(file, text);
-    }
-    return folder;
-  };
+  const copy = (name, fixes) => copyGame(path.join(work, name), fixes, problems);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const ids = bugs.map((b) => b.id);
 
@@ -148,8 +150,12 @@ function selfcheck() {
   console.log(`OK: ${bugs.length} bugs proven, each fix repairs only its own, ${decoys.length} traps, scoring checked.`);
 }
 
-const [command, target] = process.argv.slice(2);
-if (command === 'start' && target) start(target);
-else if (command === 'score' && target) score(target);
-else if (command === 'selfcheck') selfcheck();
-else fail('node exam/exam.js start <folder> | score <folder> | selfcheck');
+if (require.main === module) {
+  const [command, target] = process.argv.slice(2);
+  if (command === 'start' && target) start(target);
+  else if (command === 'score' && target) score(target);
+  else if (command === 'selfcheck') selfcheck();
+  else fail('node exam/exam.js start <folder> | score <folder> | selfcheck');
+}
+
+module.exports = { copyGame };

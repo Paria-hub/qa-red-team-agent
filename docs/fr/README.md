@@ -5,7 +5,7 @@
 | [🇬🇧 English](../../README.md) | **🇫🇷 Français** | [🇪🇸 Español](../es/README.md) | [🇩🇪 Deutsch](../de/README.md) |
 |:-:|:-:|:-:|:-:|
 
-Agent de QA adversariale pour projets de jeu vidéo, écrit en Markdown, avec un petit verrou en JavaScript, et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
+Agent de QA adversariale pour projets de jeu vidéo, écrit en Markdown, avec un petit verrou et un robot joueur en JavaScript, et indépendant du modèle. Il exécute la régression, attaque les nouvelles features et rend un verdict de release argumenté, avec une validation humaine avant chaque campagne.
 
 **Statut** : PRE ALPHA TEST · **Dépendances** : aucune · **Licence** : MIT
 
@@ -29,7 +29,7 @@ flowchart TB
     end
     subgraph P2["2 · Attaquer · 1 à 6 agents, au choix"]
         direction LR
-        S["Smoke<br/>+ build"] --> O["Anciennes<br/>features"] --> W["Nouvelles<br/>features"] --> R["Attaques<br/>Red Team"] --> Q["Performance,<br/>sécurité,<br/>accessibilité"]
+        S["Smoke<br/>+ build"] --> O["Anciennes<br/>features"] --> W["Nouvelles<br/>features"] --> R["Attaques Red Team<br/>+ robot joueur"] --> Q["Performance,<br/>sécurité,<br/>accessibilité"]
     end
     subgraph P3["3 · Juger"]
         direction LR
@@ -45,7 +45,7 @@ flowchart TB
     end
     subgraph P6["Prévu, pas encore construit"]
         direction LR
-        F4["Robot<br/>joueur"]
+        F4["Robot joueur<br/>pour Unity"]
     end
 
     P1 --> G{"Accord humain<br/>🔒 tests verrouillés"}
@@ -145,6 +145,19 @@ FACILE compte cinq niveaux qui mènent peu à peu à la lecture du bilan PRO. L'
 
 L'agent répond dans la langue de l'utilisateur.
 
+## Robot joueur
+
+Un test vérifie ce que quelqu'un a prévu. Le robot, lui, joue : des centaines de parties avec les vraies touches, comme quatre sortes de joueurs (pressé, perdu, maladroit, curieux). Quand quelque chose casse, il garde le chemin le plus court et un code pour le rejouer.
+
+```text
+❌ Une coupure pendant l'écriture détruit la sauvegarde précédente
+   Joueur maladroit, 2 touche(s)
+   F5 → Coupure de courant
+   Rejouer : --replay "7:83.d3"
+```
+
+Sur le jeu de l'examen, il trouve 8 des 10 bugs en quelques secondes, et ne signale rien sur la version réparée. Chaque jeu demande un petit adaptateur, qui dit quelles touches existent et quelles règles doivent tenir. Celui de Unity est conçu, pas encore construit. [Brancher un jeu](../../QA/robot/README.md).
+
 ## Examen
 
 Que vaut vraiment l'agent ? `exam/` contient un petit survival horror dont tous les tests passent, mais qui cache 10 bugs. L'agent doit les trouver à partir du cahier des charges.
@@ -198,7 +211,8 @@ Au premier passage, il remplit la matrice et l'état du socle à partir du proje
 ├── CLAUDE.md, GEMINI.md  Portes d'entrée qui importent AGENTS.md
 ├── install.js            Copie l'agent dans ton projet
 ├── QA/                   La méthode : c'est ça, l'agent
-│   └── lock/             Le verrou de l'accord
+│   ├── lock/             Le verrou de l'accord
+│   └── robot/            Le robot joueur
 ├── exam/                 Jeu aux bugs cachés, corrigé, correcteur
 ├── docs/                 Cahier des charges, architecture, traductions
 ├── tests/                Vérifications du verrou et de l'installateur

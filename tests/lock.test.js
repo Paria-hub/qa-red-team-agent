@@ -43,14 +43,14 @@ test('test commands are recognised', () => {
     'python -m pytest -q', 'pytest', 'dotnet test', 'cargo test', './gradlew connectedAndroidTest', 'mvn -q verify', 'make check',
     'unity test --mode PlayMode', '"C:\\Unity\\Unity.exe" -batchmode -runTests -projectPath .', 'cd game && npm test',
     'CI=1 npm test', 'timeout 60 npm test', 'rtk npm test', 'bash -lc "npm test"', 'powershell -NoProfile -Command "npm test"', 'cmd /c npm test',
-    'echo $(npm test)', 'NPM TEST',
+    'echo $(npm test)', 'node QA/robot/robot.js --games 5', 'node "QA/robot/robot.js"', 'NPM TEST',
   ]) assert.ok(isTest(command), command);
 });
 
 test('ordinary commands stay free', () => {
   for (const command of [
     'git status', 'npm install', 'npm run build', 'node src/index.js', 'grep -rn "npm test" docs', 'cat test/game.test.js', 'ls tests',
-    'unity status', 'unity recompile', 'dotnet build', 'cargo build', 'git commit -m "add npm test"', 'python tools/build.py', 'node exam/exam.js selfcheck',
+    'unity status', 'unity recompile', 'dotnet build', 'cargo build', 'git commit -m "add npm test"', 'python tools/build.py', 'node exam/exam.js selfcheck', 'cat QA/robot/robot.js',
   ]) assert.ok(!isTest(command), command);
 });
 

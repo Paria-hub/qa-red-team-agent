@@ -4,6 +4,9 @@
 
 ## 2026-12-24
 
+- Robot player (`QA/robot/`): plays with real inputs, four kinds of players, shortest path to each problem, replay codes. Works on the exam game; the Unity adapter is only designed.
+- Exam: the old save bug is now visible in the game (the lantern cannot be switched on) and is rated S2.
+
 Lessons from a first real campaign on a Unity game:
 
 - Prove player actions with the real input, not only with a function call.

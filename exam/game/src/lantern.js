@@ -2,7 +2,7 @@ const FULL = 100;
 const DRAIN = 1;
 
 class Lantern {
-  constructor({ on = false, battery = FULL } = {}) {
+  constructor({ on, battery } = { on: false, battery: FULL }) {
     this.on = on;
     this.battery = battery;
   }

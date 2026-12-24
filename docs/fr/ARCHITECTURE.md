@@ -9,7 +9,7 @@
 | Comprendre l'idée | Le [README](README.md) |
 | Savoir ce que le projet doit faire | Le [cahier des charges](CAHIER_DES_CHARGES.md) |
 | Voir ce que l'IA reçoit comme consignes | [AGENTS.md](../../AGENTS.md), puis le [mandat](../../QA/MANDAT_RED_TEAM.md) |
-| Lire du code | [lock.js](../../QA/lock/lock.js), puis [exam.js](../../exam/exam.js) |
+| Lire du code | [lock.js](../../QA/lock/lock.js), [robot.js](../../QA/robot/robot.js), puis [exam.js](../../exam/exam.js) |
 | Proposer un changement | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
 
 ## Les quatre parties
@@ -25,7 +25,7 @@ flowchart LR
 
 1. **Les portes d'entrée** : chaque IA cherche ses consignes à un endroit différent. Ces petits fichiers mènent tous à la même méthode.
 2. **La méthode** (`QA/`) : du texte, pas du code. C'est ce qu'il faut modifier pour changer le comportement de l'agent.
-3. **Le verrou** (`QA/lock/`) : le seul programme installé chez l'utilisateur.
+3. **Le verrou** (`QA/lock/`) et **le robot joueur** (`QA/robot/`) : les deux seuls programmes installés chez l'utilisateur.
 4. **L'examen** (`exam/`) : reste dans ce dépôt. `game/` est le jeu piégé, `key/` le corrigé.
 
 ## Le dossier QA
