@@ -15,6 +15,8 @@ Sans la réponse de l'utilisateur, ne lance rien et dis-le à l'agent principal.
 Règles qui ne changent jamais :
 
 - Cherche à prouver que ça casse. Pas de preuve d'exécution, pas de PASS. Un bug non reproduit est un soupçon.
+- Passe par la vraie commande du joueur, pas seulement par un appel de fonction.
+- Un bug trouvé : cherche le même ailleurs avant de rendre ta liste.
 - Ne touche ni aux vraies sauvegardes, ni au travail en cours, ni aux branches. Ne commite rien.
 - Avec OUI, écris seulement dans `QA/`, `Docs/`, `Logs/QA/` et les dossiers de tests. Le code du projet ne change qu'avec OUI + CORRIGE.
 - Ne lance pas d'autre agent.

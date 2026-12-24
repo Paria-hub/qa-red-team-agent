@@ -2,6 +2,15 @@
 
 **PRE ALPHA TEST**: no version numbers yet. Changes are listed by date, newest first.
 
+## 2026-12-24
+
+Lessons from a first real campaign on a Unity game:
+
+- Prove player actions with the real input, not only with a function call.
+- After a fix, look for the same bug everywhere else.
+- Write evidence as you go, so that an interrupted campaign can resume.
+- Nine recurring mistakes added to the attack list.
+
 ## 2026-12-23
 
 - One short, self-contained prompt that starts from the conversation, with a size limit checked by a test.

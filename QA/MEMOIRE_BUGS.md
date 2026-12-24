@@ -13,4 +13,5 @@ Les erreurs qui reviennent dans **ce** projet. L'IA cherche celles du haut en pr
 - Si elle existe déjà, ajoute 1 à **Vue** et complète **Où**. Sinon, crée une ligne.
 - Trie par **Vue**, la plus fréquente en haut. Garde 20 lignes au plus : retire d'abord celles vues une fois et bloquées par un test.
 - **Vue trois fois** : propose une vraie parade, comme un validateur, une règle dans les conventions ou un composant commun.
+- **Où** cite aussi les endroits vérifiés et sains, pour ne pas les refaire à la prochaine correction.
 - N'écris jamais un soupçon ici. Un bug non reproduit reste dans le rapport.

@@ -104,7 +104,7 @@ Nadie lo relee todo. El chat que hizo el cambio ya lo conoce y deja una nota de 
 
 ## Pensado para ahorrar tokens
 
-Escribe «Run QA» en el chat donde hiciste el cambio. El agente parte de esa conversación y usa un solo prompt de unos 5000 caracteres. Para lo demás busca por palabra y lee solo el pasaje útil. Sigue abriendo el código que ataca y ejecutando las pruebas.
+Escribe «Run QA» en el chat donde hiciste el cambio. El agente parte de esa conversación y usa un solo prompt de unos 6000 caracteres. Para lo demás busca por palabra y lee solo el pasaje útil. Sigue abriendo el código que ataca y ejecutando las pruebas.
 
 ## Dos estilos de informe
 

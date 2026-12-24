@@ -117,7 +117,7 @@ Send "Run QA" in the chat where you made the change. The agent starts from that 
 | It needs | It uses |
 |---|---|
 | To understand the change | The current conversation, then an 8-line note if another chat made it |
-| The method | One self-contained prompt of about 5,000 characters |
+| The method | One self-contained prompt of about 6,000 characters |
 | A detail of the project | A keyword search and the matching passage, not the whole file |
 | To brief another agent | 40 lines at most |
 

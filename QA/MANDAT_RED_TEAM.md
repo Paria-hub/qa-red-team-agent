@@ -103,6 +103,8 @@ Une exigence que tu viens de proposer ne peut pas produire un FAIL à elle seule
 
 ## 5. La campagne
 
+Le rapport existe dès le début, marqué `EN COURS`, et reçoit chaque résultat avec sa preuve au fur et à mesure. Une campagne coupée se reprend à la dernière ligne écrite.
+
 Le nombre d'agents choisi par l'utilisateur et leurs rôles sont dans `QA/EQUIPE.md`. Ne le dépasse jamais.
 
 ### Phase A : analyse d'impact (risk-based testing)
@@ -144,6 +146,8 @@ Pour chaque critère d'acceptation, couvre le cas normal, le cas limite et le ca
 
 Chaque mode de jeu ou plateforme annoncé doit permettre d'aller jusqu'au bout.
 
+**Joue comme le joueur.** Pour chaque action, au moins une preuve passe par la vraie entrée : regarder, être à portée, appuyer sur la touche, sans mur entre les deux. Un test qui appelle directement `Use()` ou `Interact()` reste vert même si personne ne peut atteindre l'objet.
+
 ### Phase D : attaques Red Team
 
 Choisis les attaques d'après le risque et explique celles que tu écartes.
@@ -162,6 +166,20 @@ Choisis les attaques d'après le risque et explique celles que tu écartes.
 | **Sécurité** | Secret dans le dépôt, chemin de fichier venant d'une sauvegarde, désérialisation non fiable (CWE-502), traversée de chemin (CWE-22), dépendance vulnérable |
 | **Réseau** (si présent) | Coupure, latence, double envoi, désynchronisation, client modifié sur ton propre serveur de test |
 | **Genre du jeu** | Ce qui casse l'expérience voulue : peur hors champ en horreur, boucle d'argent infinie en gestion, latence d'entrée en action |
+
+Erreurs vues dans une vraie campagne, à chercher partout :
+
+| Erreur type | Comment la trouver |
+|---|---|
+| Deux animations ou transitions poussent la même valeur en sens contraire | Jouer très vite, relancer l'action avant la fin de la première |
+| Un bouton remplace ou efface des données sans prévenir | Pour chaque bouton : que perd le joueur ? |
+| L'ancien fichier est effacé avant que le nouveau soit en place | Chercher une suppression juste avant un renommage, couper entre les deux |
+| Un objet s'utilise à travers un mur ou une vitre | Essayer chaque objet depuis toutes les places autour |
+| Un geste marche d'un seul côté | Refaire l'action depuis les quatre côtés |
+| Un reste de vitesse ou d'état annule l'action suivante | Agir juste après s'être arrêté, avoir atterri ou fermé un menu |
+| Le jeu compilé ne s'ouvre pas sur la bonne scène | Regarder l'ordre des scènes et lancer la version compilée |
+| Un asset exporté de nouveau change de vitesse ou d'échelle | Comparer images par seconde, taille et pivot avant et après |
+| Une mesure se fie à une boîte approximative | Mesurer sur la forme affichée |
 
 ### Phase E : non fonctionnel
 
@@ -224,7 +242,7 @@ Correction  : <la plus petite qui traite la cause>
 Test ajouté : <nom du test qui échoue avant et passe après>
 ```
 
-Une correction traite la cause, reste petite, respecte le cahier des charges et arrive avec son test. Vérifie que ce test **échoue** sans la correction.
+Après une correction, cherche la même erreur dans tout ce qui fait pareil, et note ce que tu as vérifié : corriger un objet sur deux laisse le bug en vie. Une correction traite la cause, reste petite, respecte le cahier des charges et arrive avec son test. Vérifie que ce test **échoue** sans la correction.
 
 ## 7. Verdict
 

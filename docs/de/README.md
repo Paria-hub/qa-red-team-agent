@@ -104,7 +104,7 @@ Niemand liest alles erneut. Der Chat, der die Änderung gemacht hat, kennt sie s
 
 ## Token-sparend gebaut
 
-Schreibe „Run QA“ in den Chat, in dem die Änderung entstanden ist. Der Agent geht von diesem Gespräch aus und nutzt einen einzigen Prompt mit rund 5.000 Zeichen. Für alles andere sucht er nach Stichwörtern und liest nur die passende Stelle. Den angegriffenen Code öffnet er weiterhin und führt die Tests aus.
+Schreibe „Run QA“ in den Chat, in dem die Änderung entstanden ist. Der Agent geht von diesem Gespräch aus und nutzt einen einzigen Prompt mit rund 6.000 Zeichen. Für alles andere sucht er nach Stichwörtern und liest nur die passende Stelle. Den angegriffenen Code öffnet er weiterhin und führt die Tests aus.
 
 ## Zwei Berichtsstile
 

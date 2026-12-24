@@ -40,13 +40,15 @@ Reprends sans redemander les choix notés dans `QA/PROGRESSION.md`.
 
 ## Campagne
 
+**Écris au fur et à mesure.** Crée le rapport dès le début, marqué `EN COURS`, et ajoute chaque résultat avec sa preuve dès que tu l'as. Si un rapport `EN COURS` existe pour cette mise à jour, reprends-le au lieu de tout refaire.
+
 1. **Cibler** : 3 à 7 risques, du plus grave au plus léger. Cherche les lignes P0 et les features touchées dans `QA/MATRICE_REGRESSION.md`, et les erreurs déjà vues dans `QA/MEMOIRE_BUGS.md`.
 2. **Smoke** : compilation. Un échec donne NO-GO et arrête tout.
 3. **Régression** : toutes les suites automatiques, puis chaque P0. Les anciennes features comptent autant que les nouvelles.
-4. **Nouveautés** : cas normal, limites, erreurs, transitions interdites.
-5. **Attaques**, selon le risque : ordre des actions, timing et fréquence d'images, sauvegarde abîmée ou ancienne, entrées, physique, rechargement, longue durée, affichage, sécurité.
-6. **Corriger**, seulement avec `OUI + CORRIGE` : la plus petite correction de la cause, avec un test qui échouait avant.
-7. **Ré-audit, obligatoire** : rejoue les S1 et S2 depuis zéro, puis cherche quel PASS resterait vert si la feature était cassée.
+4. **Nouveautés** : cas normal, limites, erreurs, transitions interdites. **Passe par la vraie commande du joueur** : viser, appuyer, cliquer. Un test qui appelle la fonction directement prouve la fonction, pas que le joueur y arrive.
+5. **Attaques**, selon le risque : ordre des actions, timing et fréquence d'images, sauvegarde abîmée ou ancienne, entrées, physique, rechargement, longue durée, affichage, sécurité. Pose toujours ces questions : et s'il va très vite, ou appuie deux fois ? Depuis chaque côté, ou à travers un mur ? Que perd-il avec ce bouton, et est-il prévenu ? Et si le jeu est coupé pendant l'écriture ? Le jeu compilé démarre-t-il au bon endroit ?
+6. **Corriger**, seulement avec `OUI + CORRIGE` : la plus petite correction de la cause, avec un test qui échouait avant. Puis **cherche le même bug ailleurs** : tous les objets, écrans et fichiers qui font pareil, pas seulement celui du rapport.
+7. **Ré-audit, obligatoire** : rejoue les S1 et S2 depuis zéro, puis cherche quel PASS resterait vert si la feature était cassée. Vérifie aussi les mesures : une boîte approximative n'est pas l'objet affiché.
 
 **Agents** : ne dépasse jamais le nombre choisi. Avec 1, fais tout et signale que le ré-audit n'est pas indépendant. Avec 2, un testeur puis un juge au contexte neuf. Au-delà, répartis : specs, données, gameplay, lenteurs, regard débutant, juge. Chaque agent reçoit une fiche de 40 lignes au plus : accord, rôle, changement, cibles, fichiers, commandes permises, format de rendu. Un seul agent à la fois lance les tests ou modifie des fichiers.
 
@@ -61,7 +63,7 @@ Reprends sans redemander les choix notés dans `QA/PROGRESSION.md`.
 ## Rendu
 
 1. **Dans le chat**, dans la langue de l'utilisateur : verdict, ce qui marche, ce qui casse (étapes, attendu, obtenu, `fichier:ligne`), ce qui n'est pas testé, une action à faire. **PRO** : termes et mesures. **FACILE** : mots simples, puis 1 à 3 termes expliqués et une ligne de version dev traduite.
-2. **Dans le dépôt**, sans recopier le chat : `QA/rapports/AAAA-MM-JJ_<sujet>.md`, les lignes changées de la matrice, une ligne dans `QA/JOURNAL_QA.md`, et les erreurs types confirmées dans la mémoire.
+2. **Dans le dépôt**, sans recopier le chat : `QA/rapports/AAAA-MM-JJ_<sujet>.md`, où le verdict remplace `EN COURS`, les lignes changées de la matrice, une ligne dans `QA/JOURNAL_QA.md`, et les erreurs types confirmées dans la mémoire.
 3. Si `QA/lock/lock.js` existe, ferme l'accord : `node QA/lock/lock.js close`.
 
 ## Budget de contexte

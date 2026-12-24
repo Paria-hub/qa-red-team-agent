@@ -27,6 +27,9 @@ Someone building a game with an AI cannot always tell whether an update broke so
 | **TST-02** | It always re-audits its own work | M | Mandate §5, phase F | 📝 |
 | **TST-03** | A PASS has proof of execution | M | Mandate §6 | 📝 |
 | **TST-04** | It looks first for mistakes already seen in the project | S | `QA/MEMOIRE_BUGS.md` | 📝 |
+| **TST-05** | A player action is proven with the real input, not only with a function call | M | Skill, mandate §5 | 📝 |
+| **TST-06** | After a fix, the same bug is looked for everywhere else | M | Skill, mandate §6 | 📝 |
+| **TST-07** | An interrupted campaign keeps its evidence and can resume | M | Skill, mandate §5 | 📝 |
 | **EQU-01** | The user chooses how many agents work, from 1 to 6 | M | `QA/EQUIPE.md` | 📝 |
 | **BIL-01** | The user chooses a PRO or EASY report, with the same truth | M | `QA/BILAN.md` | 📝 |
 | **BIL-02** | The EASY report gradually teaches how to read a PRO report | S | `QA/PROGRESSION.md` | 📝 |

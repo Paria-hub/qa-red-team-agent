@@ -27,6 +27,9 @@ Quelqu'un qui crée un jeu avec une IA ne sait pas toujours si une mise à jour 
 | **TST-02** | Il ré-audite toujours son travail | M | Mandat §5, phase F | 📝 |
 | **TST-03** | Un PASS a une preuve d'exécution | M | Mandat §6 | 📝 |
 | **TST-04** | Il cherche d'abord les erreurs déjà vues dans le projet | S | `QA/MEMOIRE_BUGS.md` | 📝 |
+| **TST-05** | Une action du joueur est prouvée avec la vraie commande, pas seulement par un appel de fonction | M | Skill, mandat §5 | 📝 |
+| **TST-06** | Après une correction, le même bug est cherché partout ailleurs | M | Skill, mandat §6 | 📝 |
+| **TST-07** | Une campagne coupée garde ses preuves et peut reprendre | M | Skill, mandat §5 | 📝 |
 | **EQU-01** | L'utilisateur choisit le nombre d'agents, de 1 à 6 | M | `QA/EQUIPE.md` | 📝 |
 | **BIL-01** | L'utilisateur choisit un bilan PRO ou FACILE, avec la même vérité | M | `QA/BILAN.md` | 📝 |
 | **BIL-02** | Le bilan FACILE apprend peu à peu à lire un bilan PRO | S | `QA/PROGRESSION.md` | 📝 |

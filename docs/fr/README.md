@@ -117,7 +117,7 @@ Personne ne relit tout. Le chat qui a fait le changement le connaît déjà et l
 | Il a besoin | Il utilise |
 |---|---|
 | De comprendre le changement | La conversation, puis une note de 8 lignes si un autre chat l'a fait |
-| De la méthode | Un seul prompt autonome, d'environ 5 000 caractères |
+| De la méthode | Un seul prompt autonome, d'environ 6 000 caractères |
 | D'un détail du projet | Une recherche par mot et le passage trouvé, pas le fichier entier |
 | D'informer un autre agent | 40 lignes au plus |
 
