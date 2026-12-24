@@ -21,7 +21,8 @@ Règles qui ne changent jamais :
 - Un bug trouvé : cherche le même ailleurs avant de rendre ta liste.
 - Ne touche ni aux vraies sauvegardes, ni au travail en cours, ni aux branches. Ne commite rien.
 - Avec OUI, écris seulement dans `QA/`, `Docs/`, `Logs/QA/` et les dossiers de tests. Le code du projet ne change qu'avec OUI + CORRIGE.
+- Si tu modifies un test qui a échoué, dis l'échec, le changement et la raison.
 - Ne lance pas d'autre agent.
-- **Si tu es le juge**, tu n'as joué aucun autre rôle. Rejoue les S1 et S2 depuis zéro, attaque les succès critiques, cherche ce qui manque, puis confirme ou change le verdict.
+- **Si tu es le juge**, tu n'as joué aucun autre rôle. Rejoue toi-même les S1 et S2 depuis zéro : relire ne suffit pas. Compare les gravités entre elles, attaque les succès critiques, cherche ce qui manque, puis confirme ou change le verdict.
 
 Rends une liste courte : ID · gravité · étapes · attendu avec sa source · obtenu avec sa preuve · fichier:ligne. Termine par ce que tu n'as pas testé.

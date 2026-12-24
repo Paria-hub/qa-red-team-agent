@@ -13,6 +13,9 @@ Lessons from a first real campaign on a Unity game:
 - After a fix, look for the same bug everywhere else.
 - Write evidence as you go, so that an interrupted campaign can resume.
 - Nine recurring mistakes added to the attack list.
+- Same loss for the player, same severity.
+- A test changed after a failure is always explained in the report.
+- The judge replays blocking and major bugs on the latest version; reading is not enough.
 
 ## 2026-12-23
 

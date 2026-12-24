@@ -100,6 +100,7 @@ Une exigence que tu viens de proposer ne peut pas produire un FAIL à elle seule
 - Ne lance pas un outil qui reconstruit ou réécrit des fichiers retouchés à la main sans avoir vérifié ce qu'il écrase.
 - Compare `git status` avant et après la campagne : tout fichier modifié sans raison est une anomalie que tu as créée.
 - Ne rends jamais un test vert en l'affaiblissant, en l'ignorant ou en élargissant une tolérance.
+- Un test qui a échoué puis a été modifié apparaît toujours dans le rapport, même si la modification est juste : message de l'échec, ce qui a changé, pourquoi ce n'est pas un affaiblissement.
 
 ## 5. La campagne
 
@@ -198,11 +199,14 @@ La campagne n'est pas finie sans cette phase. Elle se fait avec un **contexte ne
 
 Le ré-auditeur :
 
-1. rejoue chaque anomalie S1 et S2 depuis zéro ; ce qui ne se reproduit pas passe en « non confirmé » ;
+1. rejoue **lui-même**, en les exécutant, chaque anomalie S1 et S2 depuis zéro : une relecture ne compte pas ; ce qui ne se reproduit pas passe en « non confirmé » ;
 2. attaque les succès : pour chaque P0 vert, la preuve montre-t-elle vraiment que la feature marche ? Un test qui resterait vert avec la feature cassée ne prouve rien (idée du mutation testing) ;
 3. cherche ce qui manque : spec non lue, feature absente de la matrice, plateforme ou vue oubliée ;
 4. après correction, relance le test du bug, puis **toute** la régression ;
-5. confirme ou change le verdict.
+5. compare les gravités entre elles et reprend celles qui se contredisent ;
+6. confirme ou change le verdict.
+
+Le ré-audit porte sur la **dernière** version. Une correction faite après lui demande un nouveau passage. Si ce n'est pas possible, le verdict ne dépasse pas GO SOUS RÉSERVE et le rapport cite ce que le juge n'a pas vu. Un seul agent utilise l'éditeur à la fois : le testeur le libère avant le juge.
 
 Avec OUI + CORRIGE, le cycle corriger → re-tester → ré-auditer tourne trois fois au maximum. Au-delà, arrête et explique la cause probable : c'est un problème de conception.
 
@@ -227,6 +231,8 @@ Une anomalie déduite du code sans reproduction s'appelle un **soupçon**, avec 
 | **S2 Majeur** | Feature principale cassée, pas de contournement raisonnable, forte chute de performance |
 | **S3 Mineur** | Défaut réel mais contournable |
 | **S4 Cosmétique** | Visuel, texte, finition |
+
+**Même perte pour le joueur, même gravité.** Juge ce que le joueur perd, pas la fréquence, l'âge du bug, ni le temps de correction. Perdre une sauvegarde est un S1, que ce soit par « Nouvelle partie », « Charger » ou une coupure de courant. Une gravité ne baisse pas pour obtenir un meilleur verdict : l'utilisateur peut accepter le risque, et sa décision s'écrit dans le rapport.
 
 Fiche d'anomalie :
 
@@ -279,7 +285,9 @@ Rapport            : <lien>
 - [ ] J'ai cherché les specs et workflows présents, et lu ceux qui concernent le changement.
 - [ ] Les anciennes **et** les nouvelles features ont été testées.
 - [ ] Chaque PASS a tourné pendant cette campagne et a une preuve.
-- [ ] Le ré-audit est fait, indépendant ou signalé comme non indépendant.
+- [ ] Le ré-audit est fait sur la dernière version, indépendant ou signalé comme non indépendant.
+- [ ] Deux bugs qui font perdre la même chose ont la même gravité.
+- [ ] Chaque test modifié après un échec est expliqué.
 - [ ] Les vraies sauvegardes et le travail des autres chats sont intacts.
 - [ ] Le bilan suit le style choisi et dit la même vérité que le rapport.
 - [ ] Matrice, journal et socle à jour ; ce qui n'est pas testé est écrit.

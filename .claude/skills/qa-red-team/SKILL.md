@@ -48,16 +48,16 @@ Reprends sans redemander les choix notés dans `QA/PROGRESSION.md`.
 4. **Nouveautés** : cas normal, limites, erreurs, transitions interdites. **Passe par la vraie commande du joueur** : viser, appuyer, cliquer. Un test qui appelle la fonction directement prouve la fonction, pas que le joueur y arrive.
 5. **Attaques**, selon le risque : ordre des actions, timing et fréquence d'images, sauvegarde abîmée ou ancienne, entrées, physique, rechargement, longue durée, affichage, sécurité. Pose toujours ces questions : et s'il va très vite, ou appuie deux fois ? Depuis chaque côté, ou à travers un mur ? Que perd-il avec ce bouton, et est-il prévenu ? Et si le jeu est coupé pendant l'écriture ? Le jeu compilé démarre-t-il au bon endroit ? Si `QA/robot/adapter.js` existe, lance le robot joueur (`node QA/robot/robot.js`) et rejoue chaque problème trouvé. Sinon, propose d'en écrire un (`QA/robot/README.md`).
 6. **Corriger**, seulement avec `OUI + CORRIGE` : la plus petite correction de la cause, avec un test qui échouait avant. Puis **cherche le même bug ailleurs** : tous les objets, écrans et fichiers qui font pareil, pas seulement celui du rapport.
-7. **Ré-audit, obligatoire** : rejoue les S1 et S2 depuis zéro, puis cherche quel PASS resterait vert si la feature était cassée. Vérifie aussi les mesures : une boîte approximative n'est pas l'objet affiché.
+7. **Ré-audit, obligatoire, après la dernière correction** : le juge rejoue lui-même les S1 et S2, relire ne suffit pas. Puis il cherche quel PASS resterait vert si la feature était cassée. Vérifie aussi les mesures : une boîte approximative n'est pas l'objet affiché.
 
 **Agents** : ne dépasse jamais le nombre choisi. Avec 1, fais tout et signale que le ré-audit n'est pas indépendant. Avec 2, un testeur puis un juge au contexte neuf. Au-delà, répartis : specs, données, gameplay, lenteurs, regard débutant, juge. Chaque agent reçoit une fiche de 40 lignes au plus : accord, rôle, changement, cibles, fichiers, commandes permises, format de rendu. Un seul agent à la fois lance les tests ou modifie des fichiers.
 
-**Sécurité** : vraies sauvegardes intactes, travail en cours et branches intacts, une seule instance de l'éditeur, aucun test affaibli pour devenir vert.
+**Sécurité** : vraies sauvegardes intactes, travail en cours et branches intacts, une seule instance de l'éditeur, aucun test affaibli pour devenir vert. Un test rouge puis modifié se raconte dans le rapport : échec, changement, raison.
 
 ## Preuves et verdict
 
 - **PASS** : exécuté maintenant, avec preuve. **FAIL** : reproduit. **BLOQUÉ** : dis pourquoi. **NON TESTÉ** : tout le reste, lecture du code comprise.
-- **S1** crash, perte de données, jeu impossible à finir · **S2** feature principale cassée · **S3** contournable · **S4** cosmétique.
+- **S1** crash, perte de données, jeu impossible à finir · **S2** feature principale cassée · **S3** contournable · **S4** cosmétique. Même perte pour le joueur, même gravité.
 - 🟢 **GO** : P0 tous PASS, ni S1 ni S2 ouvert, ré-audit fait. 🟠 **RÉSERVE** : P0 touchés PASS, ni S1 ni S2, manques cités. 🔴 **NO-GO** : tout le reste.
 
 ## Rendu

@@ -30,6 +30,9 @@ Someone building a game with an AI cannot always tell whether an update broke so
 | **TST-05** | A player action is proven with the real input, not only with a function call | M | Skill, mandate §5 | 📝 |
 | **TST-06** | After a fix, the same bug is looked for everywhere else | M | Skill, mandate §6 | 📝 |
 | **TST-07** | An interrupted campaign keeps its evidence and can resume | M | Skill, mandate §5 | 📝 |
+| **TST-08** | Two bugs that cost the player the same thing have the same severity | M | Skill, mandate §6 | 📝 |
+| **TST-09** | A test changed after a failure is explained in the report | M | Skill, mandate §4 | 📝 |
+| **TST-10** | The judge replays every S1 and S2, on the latest version | M | Skill, mandate §5 | 📝 |
 | **EQU-01** | The user chooses how many agents work, from 1 to 6 | M | `QA/EQUIPE.md` | 📝 |
 | **BIL-01** | The user chooses a PRO or EASY report, with the same truth | M | `QA/BILAN.md` | 📝 |
 | **BIL-02** | The EASY report gradually teaches how to read a PRO report | S | `QA/PROGRESSION.md` | 📝 |
