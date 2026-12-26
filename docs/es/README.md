@@ -19,6 +19,28 @@ Un asistente de IA que acaba de escribir código no es buen juez de ese código:
 | Regresiones silenciosas | Matriz de regresión versionada, revisada en cada actualización |
 | Falso «probado» | Ningún PASS sin prueba de ejecución; lo demás se declara no probado |
 
+## Instalación
+
+Requiere Node.js 20 o posterior. Desde la raíz de este repositorio:
+
+```powershell
+node install.js "C:\ruta\al\proyecto"
+```
+
+Los archivos que ya existen nunca se reemplazan: el instalador los muestra para que los combines a mano. Después:
+
+- **Claude Code**: si ya tenías un `CLAUDE.md`, añade la línea `@AGENTS.md`.
+- **Codex**: abre el proyecto en su raíz y aprueba los hooks (`/hooks`); si no, el bloqueo queda apagado.
+- **Antigravity**: marca la carpeta como de confianza; si no, el bloqueo queda apagado.
+
+Conserva una copia de `LICENSE` si redistribuyes el agente.
+
+Después, termina un cambio y escribe esto en el chat:
+
+```text
+Run QA
+```
+
 ## Funcionamiento
 
 ```mermaid
@@ -146,22 +168,6 @@ node exam/exam.js score "C:\temp\qa-examen"
 ```
 
 `start` prepara una copia sin las respuestas y muestra el mensaje que hay que enviar. `score` da la nota: **+10** por fallo encontrado, **−5** por falsa alarma, con tres trampas. Requiere Node.js 20 o posterior. Las respuestas son públicas en `exam/key/`: la nota solo vale si el agente no las ha consultado.
-
-## Instalación
-
-Requiere Node.js 20 o posterior. Desde la raíz de este repositorio:
-
-```powershell
-node install.js "C:\ruta\al\proyecto"
-```
-
-Los archivos que ya existen nunca se reemplazan: el instalador los muestra para que los combines a mano. Después:
-
-- **Claude Code**: si ya tenías un `CLAUDE.md`, añade la línea `@AGENTS.md`.
-- **Codex**: abre el proyecto en su raíz y aprueba los hooks (`/hooks`); si no, el bloqueo queda apagado.
-- **Antigravity**: marca la carpeta como de confianza; si no, el bloqueo queda apagado.
-
-Conserva una copia de `LICENSE` si redistribuyes el agente.
 
 ## Límites conocidos
 

@@ -19,6 +19,28 @@ An AI assistant that has just written code is a poor judge of it: it mostly test
 | Silent regressions | Versioned regression matrix, revisited on every update |
 | False "tested" | No PASS without proof of execution; everything else is reported as not tested |
 
+## Installation
+
+Requires Node.js 20 or later. From the root of this repository:
+
+```powershell
+node install.js "C:\path\to\project"
+```
+
+Files that already exist in your project are never replaced: the installer lists them so you can merge them by hand. Then:
+
+- **Claude Code**: if you already had a `CLAUDE.md`, add the line `@AGENTS.md` to it.
+- **Codex**: open the project at its root, then review and trust the hooks (`/hooks`), otherwise the lock stays off.
+- **Antigravity**: trust the folder, otherwise the lock stays off.
+
+If you redistribute the agent, keep a copy of `LICENSE`. On its first run, the agent fills in the project map and the matrix.
+
+Then finish a change and write this in the chat:
+
+```text
+Run QA
+```
+
 ## How it works
 
 ```mermaid
@@ -175,22 +197,6 @@ node exam/exam.js score "C:\temp\qa-exam"
 - severity accuracy, and in `YES + FIX` mode the number of bugs really fixed, checked by hidden proofs.
 
 `node exam/exam.js selfcheck` verifies the exam itself: each bug is real, invisible to the visible tests and repaired only by its own fix. Requires Node.js 20 or later. The key is public in `exam/key/`, so an agent with web access could cheat: a score is only meaningful if it did not look.
-
-## Installation
-
-Requires Node.js 20 or later. From the root of this repository:
-
-```powershell
-node install.js "C:\path\to\project"
-```
-
-Files that already exist in your project are never replaced: the installer lists them so you can merge them by hand. Then:
-
-- **Claude Code**: if you already had a `CLAUDE.md`, add the line `@AGENTS.md` to it.
-- **Codex**: open the project at its root, then review and trust the hooks (`/hooks`), otherwise the lock stays off.
-- **Antigravity**: trust the folder, otherwise the lock stays off.
-
-If you redistribute the agent, keep a copy of `LICENSE`. On its first run, the agent fills in the project map and the matrix.
 
 ## Architecture
 
