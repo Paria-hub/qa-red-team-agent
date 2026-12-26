@@ -19,6 +19,32 @@ Un assistant IA qui vient d'écrire du code est mal placé pour le juger : il te
 | Régressions silencieuses | Matrice de régression versionnée, reprise à chaque mise à jour |
 | Faux « testé » | Aucun PASS sans preuve d'exécution ; le reste est déclaré `NON TESTÉ` |
 
+## Installation
+
+Il faut Node.js 20 ou plus. Depuis la racine de ce dépôt :
+
+```powershell
+node install.js "C:\chemin\vers\projet"
+```
+
+Les fichiers déjà présents dans le projet ne sont jamais remplacés : l'installateur les liste pour les fusionner à la main. Ensuite :
+
+- **Claude Code** : si le projet avait déjà un `CLAUDE.md`, y ajouter la ligne `@AGENTS.md`.
+- **Codex** : ouvrir le projet à sa racine, puis vérifier et approuver les hooks (`/hooks`), sinon le verrou reste éteint.
+- **Antigravity** : approuver le dossier, sinon le verrou reste éteint.
+
+En cas de redistribution de l'agent, garder une copie de `LICENSE`. Au premier passage, l'agent remplit la carte du projet et la matrice.
+
+## Utilisation
+
+L'agent est conçu pour se déclencher à la fin de chaque changement. Pour lancer une campagne à la main, écrire dans le chat :
+
+```text
+Lance la QA
+```
+
+Au premier passage, il remplit la matrice et l'état du socle à partir du projet.
+
 ## Fonctionnement
 
 ```mermaid
@@ -175,32 +201,6 @@ node exam/exam.js score "C:\temp\qa-examen"
 - la justesse des gravités et, en mode `OUI + CORRIGE`, le nombre de bugs vraiment corrigés, contrôlé par des preuves cachées.
 
 `node exam/exam.js selfcheck` vérifie l'examen lui-même : chaque bug est réel, invisible pour les tests fournis et réparé uniquement par sa propre correction. Il faut Node.js 20 ou plus. Le corrigé est public dans `exam/key/` : un agent qui a accès au web pourrait tricher, et une note n'a de sens que s'il n'a pas regardé.
-
-## Installation
-
-Il faut Node.js 20 ou plus. Depuis la racine de ce dépôt :
-
-```powershell
-node install.js "C:\chemin\vers\projet"
-```
-
-Les fichiers déjà présents dans le projet ne sont jamais remplacés : l'installateur les liste pour les fusionner à la main. Ensuite :
-
-- **Claude Code** : si le projet avait déjà un `CLAUDE.md`, y ajouter la ligne `@AGENTS.md`.
-- **Codex** : ouvrir le projet à sa racine, puis vérifier et approuver les hooks (`/hooks`), sinon le verrou reste éteint.
-- **Antigravity** : approuver le dossier, sinon le verrou reste éteint.
-
-En cas de redistribution de l'agent, garder une copie de `LICENSE`. Au premier passage, l'agent remplit la carte du projet et la matrice.
-
-## Utilisation
-
-L'agent est conçu pour se déclencher à la fin de chaque changement. Pour lancer une campagne à la main, écrire dans le chat :
-
-```text
-Lance la QA
-```
-
-Au premier passage, il remplit la matrice et l'état du socle à partir du projet.
 
 ## Architecture
 

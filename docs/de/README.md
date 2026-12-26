@@ -19,6 +19,28 @@ Ein KI-Assistent, der gerade Code geschrieben hat, kann ihn schlecht beurteilen:
 | Stille Regressionen | Versionierte Regressionsmatrix, bei jedem Update erneut geprüft |
 | Falsches „getestet“ | Kein PASS ohne Ausführungsnachweis; alles andere gilt als nicht getestet |
 
+## Installation
+
+Benötigt Node.js 20 oder neuer. Im Stammverzeichnis dieses Repositorys:
+
+```powershell
+node install.js "C:\pfad\zum\projekt"
+```
+
+Vorhandene Dateien werden nie ersetzt: Das Installationsprogramm listet sie auf, damit du sie von Hand zusammenführst. Danach:
+
+- **Claude Code**: Falls es schon eine `CLAUDE.md` gab, dort die Zeile `@AGENTS.md` ergänzen.
+- **Codex**: Projekt im Stammverzeichnis öffnen und die Hooks freigeben (`/hooks`), sonst bleibt die Sperre aus.
+- **Antigravity**: Dem Ordner vertrauen, sonst bleibt die Sperre aus.
+
+Bei einer Weitergabe des Agenten eine Kopie von `LICENSE` beilegen.
+
+Danach eine Änderung abschließen und im Chat schreiben:
+
+```text
+Run QA
+```
+
 ## Ablauf
 
 ```mermaid
@@ -146,22 +168,6 @@ node exam/exam.js score "C:\temp\qa-exam"
 ```
 
 `start` legt eine Kopie ohne Lösungen an und zeigt die Nachricht zum Absenden. `score` berechnet die Note: **+10** pro gefundenem Bug, **−5** pro Fehlalarm, mit drei Fallen. Benötigt Node.js 20 oder neuer. Die Lösungen liegen offen in `exam/key/`: Die Note zählt nur, wenn der Agent nicht nachgesehen hat.
-
-## Installation
-
-Benötigt Node.js 20 oder neuer. Im Stammverzeichnis dieses Repositorys:
-
-```powershell
-node install.js "C:\pfad\zum\projekt"
-```
-
-Vorhandene Dateien werden nie ersetzt: Das Installationsprogramm listet sie auf, damit du sie von Hand zusammenführst. Danach:
-
-- **Claude Code**: Falls es schon eine `CLAUDE.md` gab, dort die Zeile `@AGENTS.md` ergänzen.
-- **Codex**: Projekt im Stammverzeichnis öffnen und die Hooks freigeben (`/hooks`), sonst bleibt die Sperre aus.
-- **Antigravity**: Dem Ordner vertrauen, sonst bleibt die Sperre aus.
-
-Bei einer Weitergabe des Agenten eine Kopie von `LICENSE` beilegen.
 
 ## Bekannte Grenzen
 
